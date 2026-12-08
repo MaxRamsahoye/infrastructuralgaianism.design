@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrastructural Gaianism</title>
+<!-- Link-preview card. The image is the loading screen's own visual,
+     frozen with the ring complete but before the pentagon turns green.
+     Crawlers need absolute URLs here, not relative ones. -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Infrastructural Gaianism">
+<meta property="og:description" content="A systems-change philosophy enacting the complete redesign of society&rsquo;s foundational technical and economic infrastructure in alignment with sustainability principles.">
+<meta property="og:url" content="https://maxramsahoye.github.io/infrastructuralgaianism/">
+<meta property="og:image" content="https://maxramsahoye.github.io/infrastructuralgaianism/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pentagon of five triangles inside a green ring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maxramsahoye.github.io/infrastructuralgaianism/images/og-image.png">
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml" id="faviconSvg">
+<link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png" id="favicon32">
+<link rel="icon" href="images/favicon-16.png?v=2" sizes="16x16" type="image/png" id="favicon16">
+<link rel="alternate icon" href="favicon.ico?v=2" id="faviconIco">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<script>
+  // Applied synchronously, before first paint, so a stored preference
+  // never flashes the wrong theme (or the wrong-colored favicon).
+  (function () {
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.getElementById('faviconSvg').href = 'images/favicon-dark.svg?v=2';
+        document.getElementById('favicon32').href = 'images/favicon-dark-32.png?v=2';
+        document.getElementById('favicon16').href = 'images/favicon-dark-16.png?v=2';
+        document.getElementById('faviconIco').href = 'favicon-dark.ico?v=2';
+      }
+    } catch (e) {}
+  })();
+
+  // In-app browsers (LinkedIn's iOS one identifies itself with
+  // "LinkedInApp" in its user agent) render text noticeably larger than
+  // standalone Safari does on the same device - some apply their own
+  // extra scaling on top of Safari's, or don't respect the same
+  // text-size-adjust behavior. Flagged synchronously, before first
+  // paint, so the compensating CSS below is already in effect on the
+  // first frame rather than visibly resizing text after load.
+  (function () {
+    try {
+      if (/LinkedInApp/i.test(navigator.userAgent)) {
+        document.documentElement.classList.add('linkedin-app');
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "ET Bembo";
+    src: url("fonts/ETBembo-RomanLF.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "ET Bembo";
+    src: url("fonts/ETBembo-DisplayItalic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "ET Bembo";
+    src: url("fonts/ETBembo-SemiBoldOSF.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "IBM Plex Sans";
+    src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #f5f2ec;
+    --fg: #1a1a17;
+    --muted: #5a5a52;
+  }
+
+  html.dark-theme {
+    --bg: #000000;
+    --fg: #f0efe8;
+    --muted: #a8a89c;
+  }
+
+  html,
+  body {
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  /* Pinning text-size-adjust globally (rather than just for
+     .linkedin-app below) turned out to make standalone Mobile Safari's
+     text render too small - whatever auto-adjustment it was doing on
+     top of the sizes below was apparently wanted, not a bug. Scoped
+     narrowly instead, to the one place it's actually needed. */
+  html.linkedin-app {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  ::selection {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  ::-moz-selection {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Only applied via JS, and only for fine-pointer devices that don't
+     prefer reduced motion (see the cursor-trail script) - touch and
+     reduced-motion visitors keep the native cursor. */
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+
+  #cursorTrail {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99999;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    /* .section-band uses the 100vw/-50vw full-bleed trick to break out
+       of .article-content's column; guard against the sub-pixel
+       horizontal scrollbar that trick can introduce. */
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-image: url("images/hero-background.jpg");
+    background-size: cover;
+    /* Aligns this exact point of the image (the cloud's safe interior
+       center) with the same point of the viewport, at any aspect ratio. */
+    background-position: 48.25% 30.5%;
+    background-repeat: no-repeat;
+  }
+
+  .hero::before {
+    /* Night version, layered on top of the day photo and cross-faded in
+       via opacity (background-image itself can't be transitioned). Same
+       composition and framing, so it reuses the position above as-is. */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/hero-background-night.jpg");
+    background-size: cover;
+    background-position: 48.25% 30.5%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+    pointer-events: none;
+  }
+
+  html.dark-theme .hero::before {
+    opacity: 1;
+  }
+
+  .hero-content {
+    position: absolute;
+    left: 48.25%;
+    top: 30.5%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: min(680px, 40vw);
+  }
+
+  .hero h1 {
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    /* Hardcoded, not var(--fg): the hero sits on a fixed photo (day or
+       night) and must stay legible regardless of the light/dark theme
+       toggle, so it's pinned per-theme below instead of following --fg. */
+    color: #1a1a17;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+    transition: color 1.1s ease, text-shadow 1.1s ease;
+  }
+
+  html.dark-theme .hero h1 {
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-description {
+    margin-top: 0.9em;
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.45rem, 1.9vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: #3a3a34;
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.9);
+    transition: color 1.1s ease, text-shadow 1.1s ease;
+  }
+
+  html.dark-theme .hero-description {
+    color: #ffffff;
+    text-shadow: 0 0 24px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .scroll-arrow {
+    margin-top: 3em;
+    display: inline-flex;
+    /* Hardcoded for the same reason as .hero h1 above. */
+    color: #1a1a17;
+    opacity: 0.75;
+    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.85));
+    animation: hero-arrow-bob 2.4s ease-in-out infinite;
+    text-decoration: none;
+    transition: color 0.6s ease, filter 0.6s ease, opacity 0.2s ease;
+  }
+
+  html.dark-theme .scroll-arrow {
+    color: #ffffff;
+    filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.7));
+  }
+
+  .scroll-arrow:hover {
+    opacity: 1;
+    color: #16a34a;
+  }
+
+  .scroll-arrow svg {
+    width: clamp(18px, 1.8vw, 24px);
+    height: clamp(18px, 1.8vw, 24px);
+    display: block;
+  }
+
+  @keyframes hero-arrow-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  .article {
+    width: 100%;
+    padding: 7rem 6vw 3rem;
+  }
+
+  .article-content {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .article-title {
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(2.3rem, 3.8vw, 3rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    margin-top: 64px;
+    margin-bottom: 40px;
+  }
+
+  .article-title em,
+  .article-section-title em,
+  .article-subsection-title em {
+    /* ET Bembo only has a 400-weight italic face. Requesting the
+       inherited 600 weight makes browsers synthesize a fake bold on
+       top of it, and that synthesis is inconsistent across engines
+       (looked fine on desktop Chrome, came out distorted/overweight
+       on mobile). Use the real italic face at its native weight and
+       forbid synthesis entirely, then fake the bolder look ourselves
+       with a small, consistent text-stroke so it still reads at
+       roughly the same weight as the rest of the title everywhere. */
+    font-weight: 400;
+    font-synthesis: none;
+    -webkit-text-stroke: 0.5px currentColor;
+  }
+
+  .article-section-title {
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    margin-top: 80px;
+    margin-bottom: 8px;
+  }
+
+  /* The divider's asterisks sit high in their line box, and this
+     heading's larger font adds more lead-in space above its own
+     cap-height than the paragraph above the divider has - so equal
+     box-model margins here still read as more space below the
+     asterisks than above. Trim the heading's margin-top only in this
+     adjacency to compensate, verified against the rendered glyph ink. */
+  .article-divider + .article-section-title {
+    margin-top: 67px;
+  }
+
+  .article-subsection-title {
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    /* ET Bembo has no 700-weight face, so nudging past the loaded 600
+       SemiBoldOSF with a thin stroke (same trick as .article-title em)
+       reads slightly bolder without the browser synthesizing a fake,
+       distorted bold. */
+    -webkit-text-stroke: 0.4px currentColor;
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    margin-top: 48px;
+    margin-bottom: 4px;
+  }
+
+  .article-content strong {
+    /* ET Bembo has no 700-weight face, so the browser's default bold
+       would synthesize one (same problem as .article-title em above).
+       Map onto the loaded 600 SemiBoldOSF face instead. */
+    font-weight: 600;
+  }
+
+  .article-byline {
+    margin-top: 10px;
+    margin-bottom: 72px;
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    color: var(--muted);
+  }
+
+  .article-content p {
+    margin-top: 20px;
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.45rem, 1.65vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+  }
+
+  .article-content p.article-quote {
+    margin-left: 40px;
+    margin-right: 120px;
+    padding-left: 16px;
+    border-left: 3px solid #16a34a;
+    font-size: clamp(1.2rem, 1.35vw, 1.25rem);
+  }
+
+  .article-content p.article-quote-highlight {
+    /* Matches .yellowteaming-box's own background (light and dark) so
+       the quote reads as part of the section wash rather than a
+       separately-colored card within it. Wider than a plain
+       .article-quote (0 right margin instead of 120px) since it's a
+       section-level highlight, not an indented inline quotation. */
+    background: #fdf6e3;
+    color: #1a1a17;
+    padding: 20px 24px;
+    border-left: 3px solid #eab308;
+    border-radius: 6px;
+    margin-top: 40px;
+    margin-right: 0;
+    margin-bottom: 24px;
+  }
+
+  html.dark-theme .article-content p.article-quote-highlight {
+    background: #eed202;
+  }
+
+  .article-content p.article-quote-attribution {
+    margin-top: 8px;
+    margin-left: 40px;
+    margin-right: 120px;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .article-content a.yellow-link {
+    color: #eab308;
+    border-bottom-color: rgba(234, 179, 8, 0.45);
+  }
+
+  .article-content a.yellow-link:hover {
+    border-bottom-color: #eab308;
+  }
+
+  .article-content a {
+    color: #16a34a;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(22, 163, 74, 0.35);
+  }
+
+  .article-content a:hover {
+    border-bottom-color: #16a34a;
+  }
+
+  /* Closing contact line, shaped like a browser tab standing on the
+     page's bottom edge. The whole tab is the link, not just the name.
+     Its fill is a registered custom property so the body and the two
+     flared corners (pseudo-elements, below) transition together. */
+  @property --contact-tab-bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: rgba(26, 26, 23, 0.06);
+  }
+
+  .article-content p.contact-tab-row {
+    margin-top: 80px;
+    /* Cancel .article's own 3rem padding-bottom so the tab's flat
+       bottom sits on the literal bottom edge of the page. */
+    margin-bottom: -3rem;
+  }
+
+  .article-content a.contact-tab {
+    --contact-tab-bg: rgba(26, 26, 23, 0.06);
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 44px 26px 46px;
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--fg);
+    background: var(--contact-tab-bg);
+    border: none;
+    border-radius: 12px 12px 0 0;
+    transition: --contact-tab-bg 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* The outward-curving bottom corners of a browser tab: a 12px square
+     either side, filled with the tab colour except for a quarter
+     circle cut out of its top-outer corner. */
+  .article-content a.contact-tab::before,
+  .article-content a.contact-tab::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+
+  .article-content a.contact-tab::before {
+    left: -12px;
+    background: radial-gradient(circle at 0 0, transparent 11.5px, var(--contact-tab-bg) 12px);
+  }
+
+  .article-content a.contact-tab::after {
+    right: -12px;
+    background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--contact-tab-bg) 12px);
+  }
+
+  .article-content a.contact-tab .contact-tab-name {
+    color: #16a34a;
+  }
+
+  /* Active-tab look: green fill and text, plus a green line along the
+     top edge (an inset shadow, so it follows the rounded corners). */
+  .article-content a.contact-tab:hover,
+  .article-content a.contact-tab:focus-visible {
+    --contact-tab-bg: rgba(22, 163, 74, 0.12);
+    color: #16a34a;
+    box-shadow: inset 0 2px 0 #16a34a;
+    outline: none;
+  }
+
+  html.dark-theme .article-content a.contact-tab {
+    --contact-tab-bg: rgba(255, 255, 255, 0.08);
+  }
+
+  html.dark-theme .article-content a.contact-tab:hover,
+  html.dark-theme .article-content a.contact-tab:focus-visible {
+    --contact-tab-bg: rgba(22, 163, 74, 0.2);
+  }
+
+  .article-content .num {
+    color: inherit;
+  }
+
+  .article-list {
+    margin-top: 20px;
+    padding-left: 1.4em;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.45rem, 1.65vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+  }
+
+  .article-list li {
+    margin-top: 20px;
+  }
+
+  .article-list li:first-child {
+    margin-top: 0;
+  }
+
+  .article-list::marker,
+  .article-list li::marker {
+    color: #16a34a;
+  }
+
+  ul.article-list li::marker {
+    /* Em dash instead of the default disc bullet. */
+    content: "\2014\0020";
+  }
+
+  html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    background: rgba(26, 26, 23, 0.08);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+  }
+
+  .progress-bar.is-visible {
+    opacity: 1;
+  }
+
+  .progress-bar-fill {
+    width: 100%;
+    height: 0%;
+    background: #16a34a;
+    transition: background-color 0.3s ease;
+  }
+
+  .progress-bar-fill.is-yellow {
+    background: #eab308;
+  }
+
+  .back-to-top {
+    position: fixed;
+    right: 48px;
+    bottom: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 6px rgba(26, 26, 23, 0.35));
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
+    z-index: 900;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .back-to-top:hover {
+    color: #16a34a;
+  }
+
+  /* While scrolled into the Yellow Teaming section (same trigger as
+     the progress bar's own yellow fill), the icon buttons' hover
+     accent switches from green to yellow too. */
+  html.in-yellow-section .back-to-top:hover {
+    color: #eab308;
+  }
+
+  /* Dark mode: this icon sits directly over the section's own bright
+     #eed202 fill once scrolled there, same issue as .mini-nav - the
+     usual near-white rest color and the yellow hover accent above
+     both disappear against it. */
+  html.dark-theme.in-yellow-section .back-to-top {
+    color: #1a1a17;
+  }
+
+  html.dark-theme.in-yellow-section .back-to-top:hover {
+    color: #ffffff;
+  }
+
+  .back-to-top svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .back-to-top-hover-zone {
+    /* Mirrors .mini-nav-hover-zone, on the right instead of the left:
+       an invisible hit-box spanning the empty gutter beside the text
+       column, wider than the icon itself, so hovering anywhere in
+       that margin (not just the 22px icon) reveals .back-to-top - see
+       the JS below. A plain sibling rather than a .back-to-top
+       descendant, since .back-to-top has its own transform (for the
+       show/hide slide), which would become the containing block for a
+       nested position: fixed element and break it (the same bug
+       .mini-nav-hover-zone was split out to avoid). */
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: max(0px, calc(50vw - 380px));
+  }
+
+  .theme-toggle {
+    /* Lives in the hero's own top-right corner now (not the bottom-left
+       icon cluster, which only appears once scrolled into the
+       article) - it's the one icon that makes sense to reach for
+       immediately, before scrolling at all. Positioned against .hero
+       (position: relative) rather than the viewport, so it scrolls
+       away with the hero like .scroll-arrow does. */
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    /* Hardcoded, not var(--fg), for the same reason as .hero h1 and
+       .scroll-arrow: it sits on the fixed photo, not the page
+       background, and must stay legible through the day/night
+       cross-fade regardless of the light/dark theme toggle. */
+    color: #1a1a17;
+    opacity: 0.75;
+    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.85));
+    transition: color 1.1s ease, filter 1.1s ease, opacity 0.2s ease;
+    z-index: 10;
+  }
+
+  html.dark-theme .theme-toggle {
+    color: #ffffff;
+    filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.7));
+  }
+
+  .theme-toggle:hover {
+    opacity: 1;
+    color: #16a34a;
+  }
+
+  .theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .theme-toggle .icon-sun {
+    display: none;
+  }
+
+  .theme-toggle.is-dark .icon-moon {
+    display: none;
+  }
+
+  /* Hudless mode ('h' shortcut): hides the icon buttons and progress
+     bar for a distraction-free view, overriding back-to-top's and
+     progress-bar's own scroll-driven is-visible state (theme-toggle
+     has no such state to override - it's just always on otherwise). */
+  html.hudless .back-to-top,
+  html.hudless .theme-toggle,
+  html.hudless .progress-bar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .theme-toggle.is-dark .icon-sun {
+    display: block;
+  }
+
+  .mini-nav {
+    /* Appears once .article-byline (the "by ..." line under the main
+       title) has scrolled out of view, standing in for it as a
+       click-to-top-of-article link - same fade/slide pattern as
+       .back-to-top. Hovering anywhere in this box
+       (title plus the section menu below it) reveals .mini-nav-menu -
+       see below. Deliberately has no transform of its own: transform
+       on an ancestor makes it the containing block for any
+       position: fixed descendant, which would pin
+       .mini-nav-hover-zone to this small box instead of the
+       viewport. The slide animation lives on .mini-nav-content
+       instead. */
+    position: fixed;
+    top: 48px;
+    left: 48px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 900;
+  }
+
+  .mini-nav.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mini-nav-content {
+    transform: translateY(-10px);
+    transition: transform 0.3s ease;
+  }
+
+  .mini-nav.is-visible .mini-nav-content {
+    transform: translateY(0);
+  }
+
+  .mini-nav-hover-zone {
+    /* Invisible hit-box, not just the small title/menu box itself:
+       hovering anywhere in the empty gutter to the left of the text
+       column reveals the menu too. Fixed independently of .mini-nav's
+       own 48px offset so it spans the actual left margin. Width
+       mirrors .article-content's own centering math (a 760px column,
+       centered once the viewport is wide enough for it); it's a
+       descendant of .mini-nav, so hovering it still counts as
+       hovering .mini-nav for the CSS below. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: max(0px, calc(50vw - 380px));
+  }
+
+  .mini-title {
+    display: block;
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    color: var(--fg);
+    text-decoration: none;
+    filter: drop-shadow(0 2px 6px rgba(26, 26, 23, 0.35));
+    transition: color 0.2s ease;
+  }
+
+  .mini-title:hover {
+    color: #16a34a;
+  }
+
+  html.in-yellow-section .mini-title:hover {
+    color: #eab308;
+  }
+
+  .mini-nav-menu {
+    list-style: none;
+    margin-top: 22px;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  /* :hover only (not :focus-within): the menu should stay open only
+     while the cursor is actually in the left column, not linger
+     because a clicked link kept keyboard focus after the mouse moved
+     away. .is-scrolling (JS-toggled) is the one deliberate exception:
+     it keeps the menu open for the duration of a click-triggered
+     scroll, wherever the cursor ends up. */
+  .mini-nav:hover .mini-nav-menu,
+  .mini-nav.is-scrolling .mini-nav-menu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mini-nav-menu li + li {
+    margin-top: 10px;
+  }
+
+  .mini-nav-menu a {
+    display: block;
+    font-family: "ET Bembo", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    letter-spacing: 0.005em;
+    color: var(--fg);
+    text-decoration: none;
+    filter: drop-shadow(0 2px 6px rgba(26, 26, 23, 0.35));
+    transition: color 0.2s ease;
+  }
+
+  .mini-nav-menu a:hover {
+    color: #16a34a;
+  }
+
+  html.in-yellow-section .mini-nav-menu a:hover {
+    color: #eab308;
+  }
+
+  /* Tracks whichever node section is currently scrolled into view
+     (is-current is toggled in the scroll handler below). */
+  .mini-nav-menu a.is-current {
+    color: #16a34a;
+  }
+
+  /* Same specificity as the dark-theme override just below, so that
+     one - not this - still wins in dark mode (it needs to stay
+     black/white there for contrast against the section's own bright
+     fill; yellow text would be nearly invisible on it). This rule is
+     the one that applies in light mode. */
+  html.in-yellow-section .mini-nav-menu a.is-current {
+    color: #eab308;
+  }
+
+  /* In dark mode, the Yellow Teaming section's own fill (#eed202, a
+     bright yellow) sits directly behind this fixed corner menu once
+     scrolled there - the theme's usual white-ish text and the yellow
+     hover accent above both disappear against it, so both get
+     overridden back to a light-on-dark-friendly black/white pair
+     instead while in that section. */
+  html.dark-theme.in-yellow-section .mini-title,
+  html.dark-theme.in-yellow-section .mini-nav-menu a {
+    color: #1a1a17;
+  }
+
+  html.dark-theme.in-yellow-section .mini-title:hover,
+  html.dark-theme.in-yellow-section .mini-nav-menu a:hover {
+    color: #ffffff;
+  }
+
+  /* The Yellow Teaming menu item itself, once it's the current
+     section: white instead of the black every other item gets here,
+     so it still reads as "selected". */
+  html.dark-theme.in-yellow-section .mini-nav-menu a.is-current {
+    color: #ffffff;
+  }
+
+  .article-content p.article-divider {
+    margin-top: 80px;
+    text-align: center;
+    font-family: "Cormorant Garamond", "ET Bembo", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    color: #16a34a;
+  }
+
+  /* Full-bleed section band: breaks out of .article-content's 760px
+     column to span the full viewport width, while .section-band-inner
+     mirrors .article's own width/padding math (100% width, 6vw
+     horizontal padding, box-sizing: border-box) plus .article-content's
+     max-width/centering, so the text inside lines up exactly with the
+     surrounding paragraphs at every viewport width. */
+  .section-band {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    padding: 64px 6vw;
+    margin-top: 112px;
+    margin-bottom: 160px;
+  }
+
+  .section-band-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-band-inner > .article-section-title:first-child {
+    margin-top: 0;
+  }
+
+  .yellowteaming-box ::selection {
+    background: #eab308;
+    color: #1a1a17;
+  }
+
+  .yellowteaming-box ::-moz-selection {
+    background: #eab308;
+    color: #1a1a17;
+  }
+
+  .yellowteaming-box {
+    /* Pale yellow section wash, lighter than the quote's own fill
+       (#fff2cc) so the quote still reads as its own highlighted card
+       within the section. Dark mode uses its own bright yellow
+       (below) but keeps this same dark text - both fills are light
+       enough to need it. */
+    background: #fdf6e3;
+    color: #1a1a17;
+    /* Extra yellow breathing room above the heading and below the
+       final paragraph. */
+    padding-top: 112px;
+    padding-bottom: 112px;
+  }
+
+  html.dark-theme .yellowteaming-box {
+    background: #eed202;
+  }
+
+  /* .yellow-link's own yellow (#eab308) is how these links read against
+     the page's usual background, but here the section fill itself is
+     yellow (#eed202) in dark mode - text and background nearly the
+     same hue, close to unreadable. Black instead, matching the rest of
+     this section's dark-mode body text. */
+  html.dark-theme .yellowteaming-box a.yellow-link {
+    color: #1a1a17;
+    border-bottom-color: rgba(26, 26, 23, 0.45);
+  }
+
+  html.dark-theme .yellowteaming-box a.yellow-link:hover {
+    border-bottom-color: #1a1a17;
+  }
+
+  .article-content .yellowteaming-box p.article-quote-attribution {
+    color: #5a5a52;
+  }
+
+  .humanreasons-box {
+    /* Pale green wash. In dark mode this swaps to a vivid green
+       (below) so it can carry white text instead. */
+    background: #dcedde;
+    color: #1a1a17;
+  }
+
+  html.dark-theme .humanreasons-box {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  .article-gallery {
+    margin-top: 128px;
+    margin-bottom: 128px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .article-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+  }
+
+  .article-gallery img:hover {
+    filter: brightness(0.94);
+  }
+
+  /* When the gallery has an odd number of images, the first one (which
+     is then also the odd-numbered-from-the-end one) spans both columns
+     and sits alone in its own row; the rest pair up 2-per-row. */
+  .article-gallery img:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 21 / 9;
+  }
+
+  /* Gallery lightbox: full-screen viewer opened by clicking any
+     .article-gallery image. Background follows the theme (var(--bg)),
+     same as the loading screen, giving the "blank white/black screen"
+     requested. */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  html.lightbox-open,
+  html.lightbox-open body {
+    overflow: hidden;
+  }
+
+  .lightbox-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    padding: 96px 96px 24px;
+  }
+
+  .lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+  }
+
+  .lightbox-close,
+  .lightbox-arrow {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--fg);
+    transition: color 0.2s ease;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-arrow:hover {
+    color: #16a34a;
+  }
+
+  .lightbox-close svg,
+  .lightbox-arrow svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+  }
+
+  .lightbox-close {
+    top: 32px;
+    right: 32px;
+    z-index: 1;
+  }
+
+  .lightbox-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+
+  .lightbox-prev {
+    left: 32px;
+  }
+
+  .lightbox-next {
+    right: 32px;
+  }
+
+  .lightbox-carousel {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding: 0 32px 32px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .lightbox-thumb {
+    flex: 0 0 auto;
+    height: 72px;
+    width: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.45;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: opacity 0.2s ease, outline-color 0.2s ease;
+  }
+
+  .lightbox-thumb:hover {
+    opacity: 0.75;
+  }
+
+  .lightbox-thumb.is-active {
+    opacity: 1;
+    outline-color: #16a34a;
+  }
+
+  @media (max-width: 700px) {
+    .lightbox-main {
+      padding: 72px 24px 16px;
+    }
+
+    .lightbox-close {
+      top: 16px;
+      right: 16px;
+    }
+
+    .lightbox-prev {
+      left: 8px;
+    }
+
+    .lightbox-next {
+      right: 8px;
+    }
+  }
+
+  html.is-loading,
+  html.is-loading body {
+    overflow: hidden;
+  }
+
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease;
+  }
+
+  .loading-screen.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loader-wrap {
+    position: relative;
+    width: min(190px, 42vw);
+    height: min(190px, 42vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dome-loader {
+    width: min(130px, 30vw);
+    height: min(130px, 30vw);
+    overflow: visible;
+  }
+
+  .pentagon-triangle {
+    fill: none;
+    stroke: #1a1a17;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transform: scale(0.5);
+    animation: place-triangle 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: calc(var(--i) * 150ms);
+    transition: stroke 0.4s ease;
+  }
+
+  html.dark-theme .pentagon-triangle {
+    stroke: #ffffff;
+  }
+
+  .loading-screen.is-complete .pentagon-triangle,
+  html.dark-theme .loading-screen.is-complete .pentagon-triangle {
+    stroke: #16a34a;
+  }
+
+  @keyframes place-triangle {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pentagon-triangle {
+      animation: none;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero::before,
+    .hero h1,
+    .hero-description,
+    .scroll-arrow {
+      transition: none;
+    }
+  }
+
+  .loading-ring {
+    /* Sits behind .dome-loader in the same centered stack, sized up
+       from it so the ring clears the pentagon's outer points with
+       visible spacing instead of touching them. */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* SVG circles start their path at 3 o'clock and sweep clockwise by
+       default; mirrored (scaleX) to reverse that to counter-clockwise,
+       matching the pentagon's own draw order (upper-left, lower-left,
+       bottom, lower-right, upper-right), then rotated back so the
+       start point still lands at 12 instead of 9 (mirroring alone
+       would move it there). */
+    transform: rotate(90deg) scaleX(-1);
+  }
+
+  .loading-ring-track {
+    fill: none;
+    stroke: rgba(26, 26, 23, 0.1);
+    stroke-width: 3;
+  }
+
+  html.dark-theme .loading-ring-track {
+    stroke: rgba(255, 255, 255, 0.1);
+  }
+
+  .loading-ring-fill {
+    fill: none;
+    stroke: #16a34a;
+    stroke-width: 3;
+    stroke-linecap: round;
+    /* 2 * pi * r(44) */
+    stroke-dasharray: 276.46;
+    stroke-dashoffset: 276.46;
+    transition: stroke-dashoffset linear;
+  }
+
+  /* Phones in portrait specifically (not landscape, where the wider
+     viewport already pushes the clamp()s above their min bound). */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .hero-content {
+      /* The desktop 40vw cap (sized to fit alongside the background
+         photo's framing on wide screens) leaves almost no room for
+         text on a narrow phone - at 375px wide that's a 150px column,
+         which wraps the title/description so tall they spill past the
+         viewport's top and bottom edges. Widen it here instead.
+         Setting width (not just max-width) matters: as a shrink-to-fit
+         flex container it was sizing to its widest unbreakable word
+         rather than filling the available space, staying narrow even
+         with more max-width to spare. */
+      width: min(680px, 85vw);
+      max-width: min(680px, 85vw);
+      /* The desktop top:30.5% anchors the text near the image's cloud
+         band, but it puts the vertical center in the upper third of
+         the hero box - fine when 100vh is the actual visible height,
+         but some in-app browsers (e.g. LinkedIn's) overlay their own
+         persistent header/footer chrome on top of a 100vh block
+         without shrinking it to match, eating into both edges and
+         clipping text that isn't centered with equal slack on both
+         sides. True-center on mobile so there's as much margin above
+         as below. */
+      top: 50%;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+    }
+
+    .hero-description {
+      font-size: 1.45rem;
+    }
+
+    .scroll-arrow {
+      margin-top: 2em;
+    }
+
+    .article-title {
+      font-size: 2.5rem;
+    }
+
+    .article-content p,
+    .article-list {
+      font-size: 1.6rem;
+    }
+
+    .article-content p.article-quote,
+    .article-content p.article-quote-attribution {
+      margin-left: 16px;
+      margin-right: 40px;
+    }
+
+    .article-gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .article-gallery img:first-child:nth-last-child(odd) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* These fixed corner elements (top-left title/menu, bottom-right
+     back-to-top) clip into the text column on narrow screens - there's
+     no room for both the 48px-inset UI and the 6vw-padded article text
+     - so hide them entirely rather than have them overlap. The
+     threshold below was measured against the left-hand mini-nav title,
+     but .article-content is horizontally centered, so the right-hand
+     margin back-to-top now sits in is identical by symmetry; its own
+     22px icon needs far less clearance than that title's ink did, so
+     this is a conservative (safely-hides-a-bit-longer) rather than
+     exact threshold for it.
+     .theme-toggle isn't part of this: it now lives in the hero's own
+     top-right corner (over the photo, not the article text column),
+     so it has nothing to overlap here. Kept as its own width-only
+     query (no orientation/portrait qualifier) so it applies in
+     landscape too and can't be missed by an orientation mismatch;
+     !important guards against the display being overridden by
+     anything else touching these elements.
+
+     1280px, not .mini-nav-hover-zone's narrower gutter formula: that
+     invisible hover strip is just a hit-target, and reaching zero
+     width doesn't mean the visible title/menu box is clear of the
+     article text. Measured directly instead (a Range over
+     .mini-title's actual text against .article-content's own
+     left-edge formula, both at the y-position they land at once
+     scrolled): the title's ink extends to x=238.58px from the fixed
+     48px inset, and .article-content's left edge is
+     0.5*viewport - 380px once its 760px cap is reached (below that
+     it's flush against the 6vw padding) - so the two stop colliding
+     only past ~1238px viewport width, i.e. most laptop and tablet
+     windows, not just phones. 1280px adds a small safety margin over
+     that measured crossover. */
+  @media (max-width: 1280px) {
+    .mini-nav,
+    .back-to-top {
+      display: none !important;
+    }
+  }
+
+  /* Short viewports that aren't narrow - landscape phones chief among
+     them - aren't caught by the portrait-only query above, but the
+     same desktop-tuned 40vw content cap and 30.5% vertical anchor on
+     .hero-content overflows a short 100vh box for the same reasons it
+     overflowed a narrow one. Keyed on height (with a generous
+     max-width so it can't accidentally catch a merely-short desktop
+     browser window) rather than orientation, since height is what's
+     actually constrained here. */
+  @media (max-width: 1000px) and (max-height: 500px) {
+    .hero-content {
+      width: min(680px, 85vw);
+      max-width: min(680px, 85vw);
+      top: 50%;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+    <div class="loader-wrap">
+      <svg class="loading-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="loading-ring-track" cx="50" cy="50" r="44"/>
+        <circle class="loading-ring-fill" id="loadingProgressFill" cx="50" cy="50" r="44"/>
+      </svg>
+      <svg class="dome-loader" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <polygon class="pentagon-triangle" style="--i:4" points="33.48,29.96 33.48,8.64 53.76,23.37"/>
+        <polygon class="pentagon-triangle" style="--i:3" points="34.40,32.78 54.68,26.19 46.93,50.03"/>
+        <polygon class="pentagon-triangle" style="--i:2" points="32.00,34.52 44.53,51.77 19.47,51.77"/>
+        <polygon class="pentagon-triangle" style="--i:1" points="29.60,32.78 17.07,50.03 9.32,26.19"/>
+        <polygon class="pentagon-triangle" style="--i:0" points="30.52,29.96 10.24,23.37 30.52,8.64"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="progress-bar" aria-hidden="true">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Infrastructural Gaianism</h1>
+      <p class="hero-description">
+        A systems-change philosophy enacting the complete redesign
+        of society&rsquo;s foundational technical and economic
+        infrastructure in alignment with sustainability principles.
+      </p>
+      <a class="scroll-arrow" href="#article" aria-label="Scroll to article">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 L12 21 L20 4 M4 4 L12 8.5 L20 4 M12 8.5 L12 21" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </section>
+
+  <section id="article" class="article">
+    <div class="article-content">
+      <h2 class="article-title">Infrastructural Gaianism &amp; Decentralised Civilisation Design: From Fresco&rsquo;s <em>City-Systems</em> to Hall&rsquo;s <em>Civium</em></h2>
+      <p class="article-byline">by <a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
+
+      <p>
+        Part of <a href="https://www.bhavanalearning.com/integral-development-domains/#:~:text=The%20process%20of%20waking%20up%20involves%20observing%20and%20questioning%20assumptions%20and%20worldviews"><em>waking up</em></a> in the Western world is realising that your very <a href="https://en.wikipedia.org/wiki/Heideggerian_terminology#Being-in-the-world"><em>being-in-the-world</em></a> is dependent on a vast infrastructure beyond you: international supply chains mediated by a world market, operating on a linear materials economy, powered by hydrocarbons, with a system-function of infinite growth. Nate Hagens, among other heterodox ecological economists, calls this <a href="https://www.sciencedirect.com/science/article/pii/S0921800919310067"><em>the Economic Superorganism</em></a> &ndash; a hyper-entity that is rapidly consuming the Earth (and us all with it).
+      </p>
+
+      <p>
+        For many, including myself, this <em>situational awareness</em> leads to a moral, even <em>existential awareness</em>: that your existence, your <em>life-world</em>, is complicit in an unsustainable <em>world-system</em> that is not only externalising harm to other humans (and non-human animals), but also to a <em>world-ecology</em> upon which the health and continuity of life itself depends.
+      </p>
+
+      <p>
+        This recognition of the <em>structuralist</em> or <em>systems-theorist</em> is that our lives simply cannot be ethical if we continue to live within the type of world-system described above. In the famous words of Theodor Adorno, <a href="https://thebrooklyninstitute.com/items/courses/new-york/theodor-adorno-minima-moralia-2/">&lsquo;Wrong life cannot be lived rightly&rsquo;</a>. Accordingly, at a global-scale we must design and transition to an alternative system.
+      </p>
+
+      <p>
+        Building the global-scale bottom-up, at the local-scale we must contribute to its first <a href="https://medium.com/@memetic007/a-journey-to-gameb-4fb13772bcf3#:~:text=Proto%2DGameB%20(ProtoB,remain%20very%20diverse.)">prototypes</a>: high-tech, self-sufficient eco-villages. Previous attempts have often remained primitive, reliant on the outside and greener adaptations of existing infrastructure.
+      </p>
+
+      <ul class="article-list">
+        <li><strong>High-tech</strong>: employing advanced technology &ndash; automation, renewable energy, computation &ndash; to sustain a high standard of living without regressing to a pre-industrial mode of life.</li>
+        <li><strong>Self-sufficient</strong>: minimising dependency on the very supply chains and markets responsible for the harms described above, by producing energy, food, water and materials locally.</li>
+        <li><strong>Eco-villages</strong>: settlements designed from first principles around ecological regeneration and community, rather than retrofitted onto an existing extractive urban or suburban form.</li>
+      </ul>
+
+      <p>
+        This approach I call <a href="https://medium.com/@jkinder/on-the-new-infrastructuralism-reading-benjamin-brattons-the-stack-2015-68da6994f6bb"><em>Infrastructural</em></a> <a href="https://en.wikipedia.org/wiki/Gaia_philosophy"><em>Gaianism</em></a> &ndash; a systems-change philosophy enacting the complete redesign of society&rsquo;s foundational technical and economic infrastructure in alignment with sustainability principles (a holistic variation of <a href="https://en.wikipedia.org/wiki/Technogaianism">technological gaianism</a>).
+      </p>
+
+      <p>
+        In this article I aim to set out the history of infrastructural gaianism as I have encountered it across a number of interconnected nodes, followed by a critical discussion of its limitations and finally an agential look towards the path ahead.
+      </p>
+
+      <ol class="article-list">
+        <li><a href="#node-fresco">Jacque Fresco&rsquo;s <em>City-Systems</em> (<span class="num">1985</span>)</a></li>
+        <li><a href="#node-hall">Jordan Hall&rsquo;s <em>Civium Project</em> (<span class="num">2020</span>)</a></li>
+        <li><a href="#node-ehrlich">James Ehrlich&rsquo;s <em>ReGen Villages</em> (<span class="num">2015, 2026+</span>)</a></li>
+        <li><a href="#node-neos">Vincent Daranyi and Karen Aiyana Birch&rsquo;s <em>Neos Village</em> (<span class="num">2023 - 2028</span>)</a></li>
+        <li><a href="#node-sabol">Jae Sabol&rsquo;s <em>OneCommunityGlobal</em> (<span class="num">2010</span>)</a></li>
+        <li><a href="#node-yellowteaming"><em>Yellow Teaming</em>: Accounting for Potential Problems</a></li>
+        <li><a href="#node-lifeworld"><em>Life-World-Systems Change</em>: Holistic Civilisational Transition</a></li>
+      </ol>
+
+      <p>
+        Throughout I include accompanying artwork to visually show the ecological civilisation that this movement seeks to realise. When compared with the sprawling urban landscape that I see around me, this art prompted the realisation that I could not spend my life within the society that I was born into, nor could I bring new life into the world (to start a family) until I had made the idyllic society it portrayed real.
+      </p>
+
+      <div class="section-band humanreasons-box">
+      <div class="section-band-inner">
+      <h3 class="article-section-title">Human Reasons for Infrastructural Gaianism beyond the Environmental</h3>
+
+      <p>
+        <strong>Human Blood, Sweat and Tears</strong>: the world-system&rsquo;s international division of labour is exploitative with people in the West dependent on what is effectively the wage-slavery, hard labour and gratuitous suffering of other populations in the rest of the world. The neocolonial structure of our decadent Western civilisation is quite frankly a moral atrocity equivalent to the relationship between the Capitol and the districts of Panem in <em>The Hunger Games</em>. Most people resist this fact as it implicates them and their sense of being a good person. And they rationalise that they have no other choice or option, but they do (see this piece), it&rsquo;s just not as easy as doing what the society you were born into expects of you.
+      </p>
+
+      <p>
+        <strong>Cities are Pathological by Emergent Design</strong>: the world&rsquo;s cities have evolved to manage complex, hierarchical social divisions of labour and instrumentalise human capital as a mechanism for generating abstract capital, not to realise human flourishing. The externalities of cities &ndash; air/noise pollution, anti-social/criminal behaviour, evolutionary mismatched infrastructure (e.g. skyscrapers, undergrounds, flats) etc &ndash; are all expected consequences of this.
+      </p>
+      </div>
+      </div>
+
+      <div class="article-gallery">
+        <img src="images/fresco/fresco-1.jpg" alt="Aerial render of a circular Venus Project city, ringed by canals and solar-roofed residential blocks around a central plaza.">
+        <img src="images/fresco/fresco-2.jpg" alt="Aerial render of the Venus Project's central research campus and surrounding domed buildings set among gardens and lagoons.">
+        <img src="images/fresco/fresco-3.jpg" alt="Ground-level render of the Venus Project's sweeping, wing-like research center building.">
+        <img src="images/fresco/fresco-4.jpg" alt="Aerial view of a concentric-ring Venus Project city layout radiating out from a central hub.">
+      </div>
+
+      <h3 class="article-section-title" id="node-fresco">Jacque Fresco&rsquo;s <a href="https://www.resourcebasedeconomy.org/about/city-with-a-purpose/"><em>Venus Project</em> or <em>City-Systems</em></a> (<span class="num">1985</span>)</h3>
+
+      <p>
+        The earliest node I came across was <a href="https://www.thevenusproject.com/"><em>The Venus Project</em></a> by the cybernetician and social engineer (or &lsquo;sociocyberneer&rsquo; to use his own portmanteau) Jacque Fresco. Fresco designed futuristic <a href="https://www.thevenusproject.com/resource-based-economy/environment/circular-city/">circular cities</a>, composed of a central hub and concentric rings &ndash; separating residential, agricultural, and industrial zones. The purpose of these technologically advanced, garden cities would be to &lsquo;act as universities for global resource management&hellip; and testing grounds for each future phase of global development&rsquo;.
+      </p>
+
+      <p>
+        In other words, the cities would be the catalyst for the transition to what Fresco called a &lsquo;resource-based economy&rsquo; (<em>RBE</em>): a &lsquo;new socio-economic system&rsquo; where &lsquo;resources are available without the use of money&rsquo;. The ultimate ambition of the <em>RBE</em> is that it &lsquo;utilizes the most current technological and scientific advances to eventually provide the highest possible living standard for all people on Earth&rsquo;.
+      </p>
+
+      <p>
+        This economic model developed by Fresco has a series of core characteristics that differentiate it from the current system, namely it is:
+      </p>
+
+      <ul class="article-list">
+        <li><strong>Post-monetary &amp; Post-market</strong>: currency is not used to purchase goods and services and trade is not used as an allocation mechanism. Instead they are accessed at no cost through an integrated system of resource-management, production and distribution.</li>
+        <li><strong>Post-capitalist</strong>: there is no private ownership class that controls materials and infrastructure. Instead it is managed via a participatory economic democracy guided by a scientific, technical assessment of resource utilities and ecological constraints.</li>
+        <li><strong>Post-growth</strong>: the system does not require perpetual economic expansion to sustain itself and avert collapse. Instead it is steady-state, maintaining a consistent population and productivity.</li>
+        <li><strong>Post-scarcity</strong>: the system does not manufacture artificial scarcity (high-demand, low-supply) of resources to create economic value. Instead, through efficiency improvements (ephemeralisation) it creates universal abundance.</li>
+      </ul>
+
+      <p>
+        <a href="https://youtu.be/UzhKPlLf9bs?si=6tTVoSWvVG-C4wNB"><em>The Venus Project</em> center in Florida</a>, Fresco&rsquo;s residence and place of work, was a real-world prototype of his vision for futurist architecture and ecological design. Beyond renderings, the center was a living representation of what could be possible everywhere. Following this, the next stage was to create the first research city, <a href="https://www.thevenusproject.com/center-for-resource-management/"><em>The Center for Resource Management</em></a> that would &lsquo;act as a stepping stone towards the development of our proposed network of cities&rsquo;.
+      </p>
+
+      <p>
+        For more on Fresco&rsquo;s <em>RBE</em> and its successor, Joseph&rsquo;s <em>Integral</em>, check out my other piece: <a href="https://docs.google.com/document/d/1Ry0KSyHZc6_RYnlkwb6U9P8z91cmk7J9-9LT76E6U7k/edit?usp=sharing">The Design of a (Post-)Transitional World-System: Uniting Schmachtenberger&rsquo;s <em>New Economics</em> &amp; Joseph&rsquo;s <em>Integral</em></a>.
+      </p>
+
+      <div class="article-gallery">
+        <img src="images/hall/hall-1.jpg" alt="Render of a waterside eco-city with a boardwalk farm, timber balconied buildings, and delivery drones overhead.">
+        <img src="images/hall/hall-2.jpg" alt="Render of a timber A-frame building overlooking water, with a glass geodesic greenhouse dome below.">
+        <img src="images/hall/hall-3.jpg" alt="Render of a spiralling green-roofed building surrounded by futuristic domed structures and wind turbines.">
+      </div>
+
+      <h3 class="article-section-title" id="node-hall">Jordan Hall&rsquo;s <a href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31"><em>Civium Project</em></a> (<span class="num">2020</span>)</h3>
+
+      <p>
+        Between 2020-21, Jordan Hall recorded a series entitled <a href="https://youtu.be/yXBAtdyBto0?si=dwmbKLJfo7zuZrd-"><em>The Civium Project</em></a> (15 episodes in total), later followed by an essay <a href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31"><em>From City to Civium</em></a> (2023).
+      </p>
+
+      <p>
+        Hall&rsquo;s <em>Civium Project</em> is based on the premise that the city, as we have known it, is the fundamental organising unit of the type of civilisation (what Hall has called <a href="https://www.gameb.wiki/index.php?title=Game_B#:~:text=Jump%20to%20search-,%22Game%20B%20is%20notoriously%20difficult%20to%20think%20and%20talk%20about%20for%20the%20very%20good%20reason%20that%20if%20you%20were%20using%20the%20conceptual%20structures%20that%20came%20out%20of%20Game%20A%20to%20do%20so%2C%20you%20may%20very%20well%20be%20poisoning%20the%20well.%22%20%2D%20Jordan%20Hall,-Game%20B%20is">&lsquo;Game A&rsquo;</a>) that has existed since civilisation began. On this model, surrounding urban and rural areas, built and natural environments, are rendered as supporting infrastructures for the internal complexification and outward expansion of the city as the centre of civilisation.
+      </p>
+
+      <p>
+        Alongside this geographical ontology, a supplementary observation from complex systems science &ndash; from the book <a href="https://wiki.p2pfoundation.net/Scale"><em>Scale</em></a> by Geoffrey West (2017) &ndash; that Hall draws on is that cities adhere to a law of <a href="https://wiki.p2pfoundation.net/Sublinear_vs._Superlinear_Scaling">&lsquo;superlinear scaling&rsquo;</a>: that is, increases in the population size of a city (input), result in increases in the economic productivity and technological innovation rate of the city that are greater than the increase (i.e. more than linear, hence super-linear). In other words, when the input increases by 100%, doubling in size, these outputs increase by more than 100% (115%). As Hall puts it, &lsquo;this gives rise to a very powerful dynamic&hellip; cities are to people like stars are to atoms there&rsquo;s a desire sometimes a gravitational attractor to pack as many people as possible into the city&rsquo;.
+      </p>
+
+      <p>
+        Given the capacity and competitiveness of a civilisation is determined by the size of its labour force and army, as well as its tech level, the superlinear scaling of the city became a military-economic imperative. As well as top-down governance, this also happens from <a href="https://theportal.wiki/wiki/Embedded_Growth_Obligations">embedded growth obligations</a> (EGOs) and a systemic positive feedback loop where the increasingly growing population of the city requires further increase to sustain itself via greater productivity, innovation. This continues until the city reaches a scale where it can no longer support itself (diminishing returns on growth) resulting in the collapse of the city and the wider civilisation networked around it.
+      </p>
+
+      <p>
+        Hall proposes that the underlying driver of superlinear scaling is minds; interacting as part of a collaborative network. Whilst historically this required physical co-location, modern technological civilisation enables digital communication and therefore the decoupling of minds (and bodies as substrate) from the city. Centrally, Hall has put it that &lsquo;The Civium says that if we <em>render into the virtual what is best done in the virtual</em> and <em>render into the physical what is best done in the physical</em> we can change the whole game&rsquo;. The implication is that we can now redesign civilisation oriented not around the imperatives of human capital and <a href="https://forum.effectivealtruism.org/topics/infrastructure-profusion">infrastructure profusion</a>, but around human sociality (below the Dunbar number), affinity with the natural world and ultimately, flourishing. This would mark a transition <em>From the City</em> to what Hall terms <em>the Civium</em>.
+      </p>
+
+      <div class="article-gallery">
+        <img src="images/ehrlich/ehrlich-1.jpg" alt="Render of a ReGen-style village street lined with glass-roofed greenhouse homes, a wetland pond, and residents walking and cycling.">
+        <img src="images/ehrlich/ehrlich-2.jpg" alt="Render of a family in a glass-walled courtyard garden attached to their home, with sheep grazing in a greenhouse beyond.">
+        <img src="images/ehrlich/ehrlich-3.jpg" alt="Aerial render of a ReGen-style ecovillage with glass-roofed homes set among gardens, orchards, and walking paths.">
+        <img src="images/ehrlich/ehrlich-4.jpg" alt="Interior render of a tall aquaponic greenhouse with vertical growing racks and a communal dining area.">
+        <img src="images/ehrlich/ehrlich-5.jpg" alt="Aerial render of a ReGen-style village around a central lake, with fields, greenhouses, and clustered homes.">
+      </div>
+
+      <h3 class="article-section-title" id="node-ehrlich">James Ehrlich&rsquo;s <a href="https://www.regenvillages.com/"><em>ReGen Villages</em></a> (<span class="num">2015, 2026+</span>)</h3>
+
+      <p>
+        <em>ReGen Villages</em> is a design initiative for developing a new form of ecologically sustainable (regenerative), technologically sophisticated urban infrastructure. As it was described in its original UN Brief (2015) <a href="https://www.academia.edu/36299899/ReGen_Villages_Integrated_Village_Designs_for_Thriving_Regenerative_Communities"><em>RegenVillages &ndash; Integrated village designs for thriving regenerative communities</em></a>:
+      </p>
+
+      <p class="article-quote">
+        &lsquo;This concept for <em>modern village design</em> is&hellip; integrating proven technologies in innovative ways, such as built-environment energy positive dwellings, renewable power and micro-grid distribution, living machines for water and waste management, and organic aquaponic food production at scale, all combined in a <em>total community management system</em>.&rsquo;
+      </p>
+
+      <p>
+        As of 2026 the project has revamped its website around <a href="https://www.regenvillages.com/"><em>VillageOS</em></a>, the specially-designed operating system for the ecovillages:
+      </p>
+
+      <p class="article-quote">
+        &lsquo;<em>Village OS</em>: an open-source, open-science orchestration platform for automating the analysis of land, climate, and resource flows to generate climate-adaptable, resilient land planning scenarios. Aggregating layers of open-source geospatial, terrain and climate data, it then creates inference models for mapping local and regional water, energy, food, waste for resource security and circularity.&rsquo;
+      </p>
+
+      <p>
+        As I see it, Ehrlich&rsquo;s <em>ReGen</em> is developing the institutional platform and socio-technical capabilities to actually construct Hall&rsquo;s <em>Civium</em> and Fresco&rsquo;s <em>RBE</em>.
+      </p>
+
+      <p>
+        <strong>Link</strong>: the <a href="https://futurethinkers.org/village/"><em>Future Thinkers Smart Village</em></a> (from what I remember) was initially presented as a collaboration with <em>ReGen Villages</em> with James joining Euvie and Mike (the Future Thinkers) to discuss the village. <em>The Future Thinkers</em> was a podcast early in the metacrisis and Game B space that Jordan Hall (Civium) was an influential, founding part of.
+      </p>
+
+      <div class="article-gallery">
+        <img src="images/neos/neos-1.jpg" alt="Aerial sunset render of a curved white wellness complex with a labyrinth garden, fire pits, and a meditation pool, set in olive-treed hills.">
+        <img src="images/neos/neos-2.jpg" alt="Sunset render of a curved, green-roofed community and kids center overlooking rolling hills, labelled &ldquo;Community &amp; Kids Center&rdquo;.">
+        <img src="images/neos/neos-3.jpg" alt="Aerial render of a cluster of red-tile-roofed villas with private pools, arranged around a shared circular garden.">
+        <img src="images/neos/neos-4.jpg" alt="Sunset render of a Mediterranean-style stone and timber market and restaurant building.">
+        <img src="images/neos/neos-5.jpg" alt="Render of a small stone-and-stucco cottage with an arched doorway and fireplace, labelled &ldquo;Haven - 50 Sqm&rdquo;.">
+      </div>
+
+      <h3 class="article-section-title" id="node-neos">Vincent Daranyi &amp; Karen Aiyana Birch&rsquo;s <a href="https://neos.life/"><em>Neos Village</em></a> (<span class="num">2023 - 2028</span>)</h3>
+
+      <p>
+        Co-founded by Vincent Daranyi and Karen Aiyana Birch, <em>Neos Village</em> is a planned &lsquo;Wellbeing Sanctuary&rsquo; in Alentejo, Portugal with the mission &lsquo;to model a new way of being &amp; living&rsquo;. The project was first conceptualised in 2023, and has a <a href="https://neos.life/village#progress">timeline</a> for the first residents to move in at the end of 2028. The ultimate goal is for the village to host 1000 residents across its 1000 acres.
+      </p>
+
+      <p>
+        <em>Neos</em> is novel, in comparison to the previous projects documented, insofar as it brings together environmentalism with spiritualism: combining the self-sufficient eco-village with a <a href="https://developmentalspaces.org/what">deliberately developmental space</a> (i.e. a form of modern monastery and therapeutic center).
+      </p>
+
+      <p>
+        On the eco-side, the <a href="https://vision.neos.life/village-vision">vision for the village</a> reads:
+      </p>
+
+      <p class="article-quote">
+        &ldquo;the blueprint for a self-sufficient sanctuary is taking root&mdash;a place where eco-innovation harmonizes with nature&rsquo;s wisdom. From an organic farm to energy-efficient dwellings, each element is designed to nourish, inspire, and respect the earth. Witness the blossoming of a land destined for healing, and a deep commitment to environmental stewardship.&rdquo;
+      </p>
+
+      <p>
+        On the soul-side, Neos is the home of the <a href="https://www.neos.center/"><em>Center for a New Humanity</em></a> and the New Human movement:
+      </p>
+
+      <p class="article-quote">
+        &ldquo;we are gathering the bright souls at the leading edge of knowledge into the dawn of a new humanity and a new earth. Join us for specialist programs and life-changing journeys based in the interconnectivity of deep prophetic wisdom and original revelatory insight into the evolution of the human being currently underway.&rdquo;
+      </p>
+
+      <p class="article-quote">
+        &ldquo;Wellness is just one piece of the wellbeing picture we are developing at Neos for mind, body, soul and spirit &mdash; from trauma and chronic disease healing to city detoxes to rewilding, expanding your consciousness, and reskilling towards your true life purpose.&rdquo;
+      </p>
+
+      <p>
+        Whilst clearly having its own conscious identity, the creators emphasise that &lsquo;Neos is not a hippie commune&hellip; and not guru- or dogma-led&hellip; Beyond a shared commitment to consciousness and inner work, nothing is prescribed&rsquo;.
+      </p>
+
+      <p>
+        Recently (2026), Neos released an AI-created immersive tour <a href="https://youtu.be/U1l-nL1jpdM?si=0j0cKmNyPNPWSIgY"><em>Experience Living at Neos Village</em></a> which presents the idyllic world of what the village could be in the future. This was preceded by another film of the co-founders capturing <a href="https://youtu.be/pOmvs6pXeS0?si=JPOPxUhMrrzOEjky"><em>The Essence of Neos</em></a>.
+      </p>
+
+      <p>
+        The words of the female co-founder and creative lead resonated with me the most, particularly the recognition that (beyond complex discussions of &lsquo;the metacrisis&rsquo;) the solution is actually quite simple. We have all the knowledge we need to combine a process of building sustainable external structures with one of cultivating enlightened internal structures:
+      </p>
+
+      <p class="article-quote">
+        &ldquo;There&rsquo;s a way of life that we could all be living where people feel deep interconnectedness within all of us&hellip; We need to just remind each other we are here now to birth a completely different version of this planet. Everybody has something that they&rsquo;re meant to do. We know what brings us health. We know what brings us vitality. We know how to give back to the earth. We already have all of the answers. Nothing new needed here. We just haven&rsquo;t brought it all together yet.&rdquo;
+      </p>
+
+      <p>
+        Out of all the projects covered here, <em>Neos</em> appears by far to be the most luxurious in its design and this tracks its expected cost: &lsquo;house prices start at &euro;175,000 and are currently offered at cost&rsquo; up to &lsquo;1.5 million&rsquo; for the largest units. In my view, these largest houses (displayed in the experience video) too closely resemble the excessive luxury lifestyle of capitalist modernity &ndash; which slightly diminishes the guiding ethos of <em>Neos</em> in my eyes. It&rsquo;s also just an unfortunate reality that for many, particularly young people, such a cost is prohibitive, even if they are, in principle, aligned with the project&rsquo;s eco-spiritual vision.
+      </p>
+
+      <div class="article-gallery">
+        <img src="images/sabol/sabol-1.jpg" alt="Watercolor illustration of a dome-shaped ecovillage with residents walking, cycling, and gardening among the domes.">
+        <img src="images/sabol/sabol-2.jpg" alt="Grid of renders showing earthbag dome housing, courtyards, greenhouses, and interiors of an ecovillage design.">
+        <img src="images/sabol/sabol-3.jpg" alt="Aerial render of an earthbag dome village among trees, labelled &ldquo;The First of 7 Villages Planned&rdquo;.">
+      </div>
+
+      <h3 class="article-section-title" id="node-sabol">Jae Sabol&rsquo;s <a href="https://onecommunityglobal.org/"><em>OneCommunityGlobal</em></a> (<span class="num">2010</span>)</h3>
+
+      <p>
+        Finally, another notable mention is Jae Sabol&rsquo;s <em>OneCommunityGlobal</em>, a &lsquo;100%-volunteer&rsquo; run initiative creating designs for ecovillages:
+      </p>
+
+      <p class="article-quote">
+        &lsquo;our mission is to help people create a better world by demonstrating a more sustainable and enriching way of living and open source everything needed for replication&hellip; this includes free-shared and &ldquo;Highest Good&rdquo; approaches to food, energy, housing, education, for-profit and non-profit economic design, social architecture, fulfilled living, global stewardship practices, and more.&rsquo;
+      </p>
+
+      <p>
+        Like <em>The Venus Project</em>&rsquo;s <em>theory of change</em>, <em>OneCommunity</em>&rsquo;s goal was to create the first hub as basis for further ones:
+      </p>
+
+      <p class="article-quote">
+        &lsquo;Combined, we will use these to build One Community as the first of many teacher/demonstration hubs. These hubs will form a global collaborative to provide even more research, blueprints, and necessary support for successively easier, more affordable, and creative duplication everywhere.&rsquo;
+      </p>
+
+      <p>
+        This is further characterised as a &lsquo;self-replicating sustainability model&rsquo; and &lsquo;a duplicable model solution that creates additional solution creating models&rsquo;. In other words, each village is created with the capacity to create future villages, through further design work, production of materials and the demonstration of a higher quality of life that attracts future residents.
+      </p>
+
+      <p>
+        Unlike <em>ReGen</em> and <em>Neos</em>, <em>OneCommunity</em> is defined by an open-source and (insofar as it is possible) non-commercial approach. Like the other projects it has a high cost: &lsquo;One Community is seeking between $20 million to $30 million in grants&hellip; for the purchase of land, startup costs, and the first two phases of the construction project for creating the example villages&rsquo;.
+      </p>
+
+      <div class="section-band yellowteaming-box">
+      <div class="section-band-inner">
+      <h3 class="article-section-title" id="node-yellowteaming"><em>Yellow Teaming</em>: Accounting for Potential Problems</h3>
+
+      <p class="article-quote article-quote-highlight">
+        &ldquo;The &lsquo;<a class="yellow-link" href="https://consilienceproject.org/development-in-progress/#:~:text=yellow%20teaming.-,Yellow%20Teaming,such%20issues%20in%20advance%2C%20thereby%20minimizing%20the%20risk%20of%20negative%20externalities.,-The%20practice%20of">yellow team</a>&rsquo; concept takes this idea in another direction, assessing a project and its implementation in the context of all other aspects of reality that it will touch over the full course of its lifetime. Where red teaming attempts to assure that a plan doesn&rsquo;t fail, <em>yellow teaming</em> attempts to ensure it doesn&rsquo;t cause unexpected harms or problems elsewhere. It aims to account for how our typical approaches to solution design tend to make problems worse in the long run, and provide guidance to address such issues in advance, thereby minimizing the risk of negative externalities.&rdquo;
+      </p>
+
+      <p class="article-quote-attribution">
+        &mdash; <a class="yellow-link" href="https://consilienceproject.org/development-in-progress/">Development in Progress</a>, <em>The Consilience Project</em> (2024)
+      </p>
+
+      <h4 class="article-subsection-title">Socio-Ecological Externalities of System-to-System Transition</h4>
+
+      <p>
+        The primary problem of <em>infrastructural gaianism</em> is the initial economic costs and negative externalities of transition: building a new decentralised network of high-tech, eco-villages is highly capital-intensive and requires transporting materials via existing, unsustainable global supply chains.
+      </p>
+
+      <p>
+        There is hence a time period in which the project as a whole may be harmful to the environment and other populations around the world &ndash; though it would eventually become net positive over longer time horizons and ultimately enable a sustainable future for everyone.
+      </p>
+
+      <h4 class="article-subsection-title">Initial Limits to Decentralisation</h4>
+
+      <p>
+        Another problem is the initial limits of decentralisation: the most advanced medical facilities, specialised manufacturing facilities, geographically-distributed minerals etc. may require interfacing with the market. The first and second may be prohibitively expensive or even proprietary. The third may require a node in the network that has access. In short, there are major bottlenecks, thresholds and degrees to actually developing an independent, self-sufficient civilisation (on Earth, let alone a Mars colony).
+      </p>
+
+      <h4 class="article-subsection-title">Vested Interests &amp; Power-Reaction</h4>
+
+      <p>
+        If perceived as a threat to the established order of states and markets, communities may experience an immune response and suppressive measures from power. <a class="yellow-link" href="https://www.filmsforaction.org/watch/project-cybersyn/"><em>Project Cybersyn</em></a> in Chile is a case study to point to here. As is the general history of Western imperialism and anti-communism (containment).
+      </p>
+
+      <h4 class="article-subsection-title">The Problem of Parallel Civilisations</h4>
+
+      <p>
+        It doesn&rsquo;t ultimately matter if there is a decentralised network of eco-cities &ndash; even if half the world transitions to this &ndash; if the old civilisation keeps on running and fucks everything up, likely by engaging in power competition with the new civilisation (to the point above).
+      </p>
+      </div>
+      </div>
+
+      <h3 class="article-section-title" id="node-lifeworld"><em>Life-World-Systems Change</em>: Holistic Civilisational Transition</h3>
+
+      <p>
+        Essentially, one of my central motivations is to actually build the new civilisation &ndash; in prototype, and in the world. Not as a single intervention, but as a holistic transition across all three layers of a society: its infrastructure, its structure and its superstructure.
+      </p>
+
+      <h4 class="article-subsection-title"><em>Infrastructural</em></h4>
+
+      <p>
+        At the level of infrastructure, this means a high-tech, self-sufficient eco-village. That first village would then serve as the seed for what follows: a city, then a network of cities, then eventually a country.
+      </p>
+
+      <h4 class="article-subsection-title"><em>Structural</em></h4>
+
+      <p>
+        At the level of structure, the village would run on Joseph&rsquo;s <a href="https://integralcollective.io/"><em>Integral</em></a> economic model &ndash; the successor to Fresco&rsquo;s <em>RBE</em> discussed above.
+      </p>
+
+      <p>
+        <em>Integral</em>&rsquo;s design draws on the <a href="https://en.wikipedia.org/wiki/Viable_system_model"><em>Viable System Model</em></a> of Stafford Beer (also the architect of <em>Project Cybersyn</em>, mentioned above): a cybernetic approach to organisation in which self-regulating units are nested within one another, much as its cooperative nodes federate into ever-larger wholes. In the project&rsquo;s own words:
+      </p>
+
+      <p class="article-quote">
+        &lsquo;Integral is a federated cooperative economic system designed to replace the structural logic of market capitalism &mdash; not through political capture or revolutionary rupture, but through the gradual construction of a parallel architecture that demonstrably works better for the communities that adopt it.&rsquo;
+      </p>
+
+      <p class="article-quote-attribution">
+        &mdash; <a href="https://integralcollective.io/documents/whitepaper.html">Integral White Paper</a>, <em>Integral Collective</em> (2025)
+      </p>
+
+      <h4 class="article-subsection-title"><em>Superstructural</em></h4>
+
+      <p>
+        At the level of superstructure, it would also be a <a href="https://lifeitself.org/blog/deliberately-developmental-spaces-a-key-to-addressing-the-metacrisis">deliberately developmental space</a>: a form of metamodern monastery and therapeutic centre, as concerned with the development of the people who live there as with the systems they live within.
+      </p>
+
+      <h4 class="article-subsection-title"><em>Triage vs Transition</em></h4>
+
+      <p>
+        Admittedly, this is not a complete solution to the metacrisis. It does not directly address the AI arms race or the climate tragedy of the commons &ndash; dynamics endemic to the legacy civilisation of states and capitalism.
+      </p>
+
+      <p>
+        In my mind, however, it is a substantial part of what <em>transition</em> (as opposed to <a href="https://www.whatisemerging.com/opinions/the-taxonomy-of-survival#:~:text=Triage%20would%20refer%20to%20immediate%20interventions%20that%20we%20need%20to%20enact%20as%20soon%20as%20possible%20in%20order%20to%20contain%20the%20ecological%20emergency"><em>triage</em></a>) requires &ndash; and one that is novel to the metacrisis and metamodern project, as distinct from more mainstream politics.
+      </p>
+
+      <h4 class="article-subsection-title"><em>Call to Collaboration</em></h4>
+
+      <p>
+        The concrete design problem, then, is twofold: securing funding for this megaproject &ndash; whose closest existing approximations are <em>ReGen Villages</em> and <em>Neos Village</em> &ndash; and building an organisation capable of executing it.
+      </p>
+
+      <p>
+        It is not something I can do alone. I lack the technical, architectural and developmental skills to &lsquo;do the thing&rsquo; itself, and see my own contribution as an intellectual and supporting one.
+      </p>
+
+      <p>
+        This is what I find most important, valuable and meaningful &ndash; and it is what I am seeking convergence on. If it resonates with you, I would welcome the chance to collaborate.
+      </p>
+
+      <p class="contact-tab-row">
+        <a class="contact-tab" href="https://maxramsahoye.github.io/max/">Contact me via email or LinkedIn on my personal page: <span class="contact-tab-name">Max Ramsahoye</span></a>
+      </p>
+    </div>
+  </section>
+
+  <nav class="mini-nav" aria-label="Article sections">
+    <span class="mini-nav-hover-zone" aria-hidden="true"></span>
+    <div class="mini-nav-content">
+      <a class="mini-title" href="#article" aria-label="Scroll to top of article">Infrastructural<br>Gaianism</a>
+      <ul class="mini-nav-menu">
+        <li><a href="#node-fresco">Fresco &ndash; City-Systems</a></li>
+        <li><a href="#node-hall">Hall &ndash; Civium Project</a></li>
+        <li><a href="#node-ehrlich">Ehrlich &ndash; ReGen Villages</a></li>
+        <li><a href="#node-neos">Daranyi &ndash; Neos Village</a></li>
+        <li><a href="#node-sabol">Sabol &ndash; OneCommunityGlobal</a></li>
+        <li><a href="#node-yellowteaming">Yellowteaming &ndash; Strategic Considerations</a></li>
+        <li><a href="#node-lifeworld">Life-World-Systems &ndash; Transition</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <span class="back-to-top-hover-zone" aria-hidden="true"></span>
+  <a class="back-to-top" href="#top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 20 L12 3 L20 20 M4 20 L12 15.5 L20 20 M12 15.5 L12 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close gallery view">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 4 L7 12 L15 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 4 L17 12 L9 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="lightbox-main">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+    </div>
+    <div class="lightbox-carousel" id="lightboxCarousel"></div>
+  </div>
+
+  <script>
+    (function () {
+      var loadingScreen = document.getElementById('loadingScreen');
+      if (loadingScreen) {
+        var triangles = loadingScreen.querySelectorAll('.pentagon-triangle');
+        var loadingProgressFill = document.getElementById('loadingProgressFill');
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lastDelay = (triangles.length - 1) * 150;
+        var drawTime = reduceMotion ? 0 : (lastDelay + 400);
+        var totalTime = drawTime + 350;
+        // Read by the cursor-trail script (a separate <script> block,
+        // so it can't see this function's local totalTime directly).
+        window.__loadingScreenTotalTime = totalTime;
+
+        if (loadingProgressFill) {
+          if (reduceMotion) {
+            loadingProgressFill.style.strokeDashoffset = '0';
+          } else {
+            requestAnimationFrame(function () {
+              loadingProgressFill.style.transitionDuration = drawTime + 'ms';
+              loadingProgressFill.style.strokeDashoffset = '0';
+            });
+          }
+        }
+
+        setTimeout(function () {
+          loadingScreen.classList.add('is-complete');
+        }, drawTime);
+
+        setTimeout(function () {
+          loadingScreen.classList.add('is-hidden');
+          document.documentElement.classList.remove('is-loading');
+          setTimeout(function () {
+            loadingScreen.remove();
+          }, 650);
+        }, totalTime);
+      }
+
+      var link = document.querySelector('.scroll-arrow');
+      var article = document.getElementById('article');
+      var hero = document.querySelector('.hero');
+      var backToTop = document.querySelector('.back-to-top');
+      var themeToggle = document.getElementById('themeToggle');
+      var progressBar = document.querySelector('.progress-bar');
+      var progressFill = document.getElementById('progressBarFill');
+      var yellowTeamingSection = document.getElementById('node-yellowteaming');
+      var yellowTeamingBand = yellowTeamingSection && yellowTeamingSection.closest('.yellowteaming-box');
+      var byline = document.querySelector('.article-byline');
+      var miniNav = document.querySelector('.mini-nav');
+      var miniTitle = document.querySelector('.mini-title');
+      var backToTopHoverZone = document.querySelector('.back-to-top-hover-zone');
+      // In document order, matching .mini-nav-menu's own link order.
+      var nodeSectionEls = ['node-fresco', 'node-hall', 'node-ehrlich', 'node-neos', 'node-sabol', 'node-yellowteaming', 'node-lifeworld']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+      var menuLinks = Array.prototype.slice.call(document.querySelectorAll('.mini-nav-menu a'));
+
+      function setFavicon(isDark) {
+        var suffix = isDark ? '-dark' : '';
+        document.getElementById('faviconSvg').href = 'images/favicon' + suffix + '.svg?v=2';
+        document.getElementById('favicon32').href = 'images/favicon' + suffix + '-32.png?v=2';
+        document.getElementById('favicon16').href = 'images/favicon' + suffix + '-16.png?v=2';
+        document.getElementById('faviconIco').href = (isDark ? 'favicon-dark.ico' : 'favicon.ico') + '?v=2';
+      }
+
+      function toggleTheme() {
+        var isDark = document.documentElement.classList.toggle('dark-theme');
+        if (themeToggle) themeToggle.classList.toggle('is-dark', isDark);
+        setFavicon(isDark);
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      if (themeToggle) {
+        if (document.documentElement.classList.contains('dark-theme')) {
+          themeToggle.classList.add('is-dark');
+        }
+        themeToggle.addEventListener('click', toggleTheme);
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function smoothScrollTo(targetY, duration, onComplete) {
+        var startY = window.pageYOffset;
+        var distance = targetY - startY;
+        var startTime = null;
+
+        function step(now) {
+          if (startTime === null) startTime = now;
+          var elapsed = now - startTime;
+          var progress = Math.min(elapsed / duration, 1);
+          window.scrollTo({ top: Math.round(startY + distance * progress), left: 0, behavior: 'auto' });
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else if (onComplete) {
+            onComplete();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // Fixed px/ms rate (not clamped to a min/max duration) so the
+      // scroll always moves at the same speed, however far it travels.
+      var SCROLL_SPEED_PX_PER_MS = 2;
+
+      function scrollToTarget(targetEl, offset, onComplete) {
+        if (!targetEl) return;
+        var targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - (offset || 0);
+        var distance = Math.abs(targetY - window.pageYOffset);
+        var duration = Math.max(1, distance / SCROLL_SPEED_PX_PER_MS);
+        smoothScrollTo(targetY, duration, onComplete);
+      }
+
+      function scrollToArticle() {
+        scrollToTarget(article, 0);
+      }
+
+      if (link && article) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          scrollToArticle();
+        });
+      }
+
+      if (miniTitle && article) {
+        miniTitle.addEventListener('click', function (e) {
+          e.preventDefault();
+          scrollToArticle();
+        });
+      }
+
+      // Deep links (a copied #node-... section link opened directly):
+      // the browser's own fragment jump lands the heading flush against
+      // the top of the viewport rather than 64px down like an in-page
+      // click, and can drift as fonts and gallery images load in above
+      // it. Re-land it at the same 64px offset now and again once the
+      // page has settled - unless the visitor has started scrolling.
+      var hashTarget = null;
+      if (/^#node-/.test(location.hash)) {
+        try {
+          hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        } catch (err) {}
+      }
+      if (hashTarget) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var visitorScrolled = false;
+        ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (type) {
+          window.addEventListener(type, function () { visitorScrolled = true; }, { once: true, passive: true });
+        });
+        var landOnHashTarget = function () {
+          if (visitorScrolled) return;
+          var y = hashTarget.getBoundingClientRect().top + window.pageYOffset - 64;
+          window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' });
+        };
+        landOnHashTarget();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(landOnHashTarget);
+        window.addEventListener('load', function () {
+          landOnHashTarget();
+          // The browser can still apply its own fragment scroll just
+          // after load; correct for that too.
+          setTimeout(landOnHashTarget, 100);
+        });
+      }
+
+      // Auto-triggers the down arrow's own action - scrolling to the
+      // article, with its usual animation - if the page sits
+      // stationary at the top for 7.5s, nudging visitors who haven't
+      // scrolled on their own. Cancelled by any scroll (including the
+      // scroll it itself starts, so it never fires twice), so a
+      // visitor who scrolls manually within the window doesn't get
+      // yanked mid-read. Skipped for deep links, which already put the
+      // visitor where they meant to be.
+      if (link && article && !hashTarget) {
+        var autoScrollTimer = setTimeout(function () {
+          if (window.scrollY === 0) scrollToArticle();
+        }, 7500);
+        window.addEventListener('scroll', function () {
+          clearTimeout(autoScrollTimer);
+        }, { once: true, passive: true });
+      }
+
+      // Section headings' own margin-top (breathing room above them)
+      // is outside their border box, so a native #anchor jump lands
+      // flush against the very top of the viewport with none of it
+      // visible. Offset by that same 64px here instead. Covers both
+      // the corner menu and the in-article section list, so they
+      // scroll identically.
+      document.querySelectorAll('.mini-nav-menu a, .article-content a[href^="#node-"]').forEach(function (sectionLink) {
+        var inMiniNav = !!sectionLink.closest('.mini-nav-menu');
+        sectionLink.addEventListener('click', function (e) {
+          var id = sectionLink.getAttribute('href').slice(1);
+          var targetEl = document.getElementById(id);
+          if (!targetEl) return;
+          e.preventDefault();
+          // Corner menu only: force it open for the scroll's duration
+          // regardless of where the cursor ends up, then hand back to
+          // the normal :hover-driven behavior once it lands.
+          if (inMiniNav && miniNav) miniNav.classList.add('is-scrolling');
+          scrollToTarget(targetEl, 64, function () {
+            if (inMiniNav && miniNav) miniNav.classList.remove('is-scrolling');
+          });
+        });
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', function (e) {
+          e.preventDefault();
+          scrollToTop();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+        if (document.documentElement.classList.contains('lightbox-open')) return;
+
+        var key = e.key.toLowerCase();
+        if (key === 't') {
+          e.preventDefault();
+          toggleTheme();
+        } else if (key === 'u') {
+          e.preventDefault();
+          scrollToTop();
+        } else if (key === 'enter') {
+          e.preventDefault();
+          scrollToArticle();
+        } else if (key === 'backspace') {
+          e.preventDefault();
+          scrollToTop();
+        } else if (key === 'h') {
+          e.preventDefault();
+          document.documentElement.classList.toggle('hudless');
+        }
+      });
+
+      function onScroll() {
+        if (!article) return;
+        var articleTop = article.offsetTop;
+        var articleHeight = article.offsetHeight;
+        var scrollable = articleHeight - window.innerHeight;
+        var progress = scrollable > 0
+          ? (window.scrollY - articleTop) / scrollable
+          : 0;
+        progress = Math.max(0, Math.min(1, progress));
+        if (progressFill) progressFill.style.height = (progress * 100) + '%';
+
+        if (yellowTeamingSection) {
+          // getBoundingClientRect (not offsetTop): .yellowteaming-box's
+          // full-bleed .section-band wrapper is position: relative, so
+          // offsetTop here would resolve against that nearby ancestor
+          // instead of the document.
+          var yellowTeamingTop = yellowTeamingSection.getBoundingClientRect().top + window.pageYOffset;
+          // Ends at the yellow band's bottom edge, not the page's: content
+          // follows it, and the dark-mode black-on-yellow overrides keyed
+          // off this class would be unreadable on the plain page below.
+          var yellowTeamingBottom = yellowTeamingBand
+            ? yellowTeamingBand.getBoundingClientRect().bottom + window.pageYOffset
+            : Infinity;
+          var viewportMid = window.scrollY + window.innerHeight / 2;
+          var inYellowTeaming = viewportMid >= yellowTeamingTop && viewportMid < yellowTeamingBottom;
+          if (progressFill) progressFill.classList.toggle('is-yellow', inYellowTeaming);
+          // Read by the CSS below (icon hover colors) and by the
+          // cursor-trail script (a separate <script> block) to swap
+          // its accent from green to yellow while in this section.
+          document.documentElement.classList.toggle('in-yellow-section', inYellowTeaming);
+        }
+
+        if (hero && (backToTop || progressBar)) {
+          var heroBottom = hero.offsetTop + hero.offsetHeight;
+          var pastHero = window.scrollY >= heroBottom;
+          // The bottom-left icon additionally hides once the page has
+          // been still for a moment (see markScrollActive below);
+          // the progress bar isn't part of that, so it just tracks
+          // pastHero like before. .theme-toggle now lives in the hero
+          // itself (always visible there, via plain CSS) and isn't
+          // part of this scroll-driven show/hide at all.
+          var showIcons = pastHero && !isScrollIdle;
+          if (backToTop) backToTop.classList.toggle('is-visible', showIcons);
+          if (progressBar) progressBar.classList.toggle('is-visible', pastHero);
+        }
+
+        if (miniNav && byline) {
+          var bylineBottom = byline.offsetTop + byline.offsetHeight;
+          miniNav.classList.toggle('is-visible', window.scrollY > bylineBottom);
+        }
+
+        if (nodeSectionEls.length && menuLinks.length) {
+          // The current section is the last one whose heading has
+          // scrolled up near the top of the viewport; sections are in
+          // document order, so the first not-yet-passed one ends it.
+          var currentId = null;
+          for (var i = 0; i < nodeSectionEls.length; i++) {
+            if (nodeSectionEls[i].getBoundingClientRect().top <= 150) {
+              currentId = nodeSectionEls[i].id;
+            } else {
+              break;
+            }
+          }
+          menuLinks.forEach(function (a) {
+            a.classList.toggle('is-current', currentId !== null && a.getAttribute('href') === '#' + currentId);
+          });
+        }
+      }
+
+      // The back-to-top icon auto-hides 0.5s after the page sits
+      // still, and only reappears once scrolling has been continuous
+      // for 0.25s (a brief nudge alone won't bring it back). Hovering
+      // it - or moving the cursor into the right column via
+      // .back-to-top-hover-zone - shows it immediately and suspends
+      // the idle timer entirely (not just resets it) so it can't
+      // vanish out from under the cursor while it just sits there.
+      // Starts true (hidden): otherwise the plain onScroll() listener
+      // below (which isn't streak-gated) would show it on the very
+      // first scroll past the hero without ever arming scheduleIdle(),
+      // leaving it stuck visible indefinitely.
+      var isScrollIdle = true;
+      var isHoveringIcon = false;
+      var scrollIdleTimer = null;
+      var SCROLL_IDLE_MS = 500;
+      var SCROLL_REAPPEAR_MS = 250;
+      // If scroll events stop coming for longer than this, the next
+      // one starts a fresh streak instead of continuing the old one.
+      var SCROLL_STREAK_GAP_MS = 150;
+      var scrollStreakStart = 0;
+      var lastScrollEventTime = 0;
+
+      function scheduleIdle() {
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(function () {
+          if (isHoveringIcon) return;
+          isScrollIdle = true;
+          onScroll();
+        }, SCROLL_IDLE_MS);
+      }
+
+      function showIconsNow() {
+        isScrollIdle = false;
+        onScroll();
+        scheduleIdle();
+      }
+
+      function handleScrollForIcons() {
+        var now = Date.now();
+        if (now - lastScrollEventTime > SCROLL_STREAK_GAP_MS) {
+          scrollStreakStart = now;
+        }
+        lastScrollEventTime = now;
+
+        if (now - scrollStreakStart >= SCROLL_REAPPEAR_MS) {
+          showIconsNow();
+        }
+      }
+
+      [backToTop, backToTopHoverZone].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('mouseenter', function () {
+          isHoveringIcon = true;
+          showIconsNow();
+        });
+        el.addEventListener('mouseleave', function () {
+          isHoveringIcon = false;
+          scheduleIdle();
+        });
+      });
+
+      window.addEventListener('scroll', handleScrollForIcons, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    })();
+  </script>
+  <script>
+    // Gallery lightbox: click any .article-gallery image to view it
+    // full-screen, with prev/next arrows and a thumbnail carousel
+    // cycling through every gallery image on the page (in document
+    // order, spanning all five node sections).
+    (function () {
+      var galleryImages = Array.prototype.slice.call(document.querySelectorAll('.article-gallery img'));
+      if (!galleryImages.length) return;
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImage = document.getElementById('lightboxImage');
+      var lightboxCarousel = document.getElementById('lightboxCarousel');
+      var closeBtn = document.getElementById('lightboxClose');
+      var prevBtn = document.getElementById('lightboxPrev');
+      var nextBtn = document.getElementById('lightboxNext');
+      var currentIndex = 0;
+
+      var thumbs = galleryImages.map(function (img, i) {
+        var thumb = document.createElement('img');
+        thumb.className = 'lightbox-thumb';
+        thumb.src = img.currentSrc || img.src;
+        thumb.alt = '';
+        thumb.setAttribute('aria-hidden', 'true');
+        thumb.addEventListener('click', function () {
+          show(i);
+        });
+        lightboxCarousel.appendChild(thumb);
+        return thumb;
+      });
+
+      function show(index) {
+        currentIndex = (index + galleryImages.length) % galleryImages.length;
+        var img = galleryImages[currentIndex];
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt;
+        thumbs.forEach(function (t, i) {
+          t.classList.toggle('is-active', i === currentIndex);
+        });
+        thumbs[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      function openLightbox(index) {
+        show(index);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.documentElement.classList.add('lightbox-open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('lightbox-open');
+      }
+
+      galleryImages.forEach(function (img, i) {
+        img.addEventListener('click', function () {
+          openLightbox(i);
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      prevBtn.addEventListener('click', function () {
+        show(currentIndex - 1);
+      });
+      nextBtn.addEventListener('click', function () {
+        show(currentIndex + 1);
+      });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target === lightbox.querySelector('.lightbox-main')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          show(currentIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          show(currentIndex + 1);
+        }
+      });
+    })();
+  </script>
+  <script>
+    // Custom cursor: a dot with a fading, fully-connected trail behind
+    // it, tracing recent motion. Skipped on touch devices (no real
+    // cursor to replace) and when reduced motion is preferred.
+    (function () {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // Wait until a second after the loading screen has finished
+      // before turning the custom cursor on.
+      setTimeout(initCursor, (window.__loadingScreenTotalTime || 0) + 1000);
+
+      function initCursor() {
+        document.documentElement.classList.add('custom-cursor');
+
+        var canvas = document.createElement('canvas');
+        canvas.id = 'cursorTrail';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        var ctx = canvas.getContext('2d');
+
+        var dpr = window.devicePixelRatio || 1;
+        function resize() {
+          dpr = window.devicePixelRatio || 1;
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        var points = [];
+        var trailMs = 550;
+        // Caps how far back the trail visually reaches, independent of
+        // trailMs (fade duration) - without this, fast mouse movement
+        // over the now-longer fade window would draw a long trail.
+        var maxTrailLength = 70;
+        var mouseX = 0, mouseY = 0;
+        var hasMouse = false;
+
+        window.addEventListener('mousemove', function (e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          hasMouse = true;
+          points.push({ x: mouseX, y: mouseY, t: performance.now() });
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', function () {
+          hasMouse = false;
+        });
+        document.addEventListener('mouseenter', function () {
+          hasMouse = true;
+        });
+
+        // Read live each frame (not cached): document.documentElement
+        // toggles 'in-yellow-section' from the other <script> block's
+        // onScroll(), so this stays in sync as the page scrolls
+        // through the Yellow Teaming section without any direct
+        // coupling between the two scripts.
+        function accentRGB() {
+          return document.documentElement.classList.contains('in-yellow-section')
+            ? '234, 179, 8'
+            : '22, 163, 74';
+        }
+
+        function draw() {
+          var now = performance.now();
+          while (points.length && now - points[0].t > trailMs) points.shift();
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          if (hasMouse) {
+            var rgb = accentRGB();
+
+            var startIndex = points.length - 1;
+            var dist = 0;
+            while (startIndex > 0 && dist < maxTrailLength) {
+              var a = points[startIndex - 1];
+              var b = points[startIndex];
+              dist += Math.hypot(b.x - a.x, b.y - a.y);
+              startIndex--;
+            }
+
+            // Drawn as a single tapered ribbon (ordered tail -> head)
+            // rather than independently-stroked segments: width and
+            // opacity are both graded by position along the ribbon
+            // (0 at the tail, full at the head next to the dot), so
+            // it always comes to a point and fades smoothly back to
+            // front - regardless of how fast the mouse is moving,
+            // unlike the old per-segment time-based age, which made
+            // every point look equally "fresh" during a fast swipe
+            // and then have the whole trail fade together at once.
+            var trail = points.slice(Math.max(0, startIndex));
+            var n = trail.length;
+
+            if (n >= 2) {
+              // Light moving-average smoothing so sparse points from
+              // a fast, sudden mouse movement don't read as a sharp
+              // zig-zag; the live cursor position stays pinned exactly.
+              var sx = [], sy = [];
+              for (var i = 0; i < n; i++) {
+                var a = trail[Math.max(0, i - 1)];
+                var b = trail[i];
+                var c = trail[Math.min(n - 1, i + 1)];
+                sx.push((a.x + b.x * 2 + c.x) / 4);
+                sy.push((a.y + b.y * 2 + c.y) / 4);
+              }
+              sx[n - 1] = trail[n - 1].x;
+              sy[n - 1] = trail[n - 1].y;
+
+              var nx = [], ny = [];
+              for (var j = 0; j < n; j++) {
+                var dx, dy;
+                if (j === 0) {
+                  dx = sx[1] - sx[0]; dy = sy[1] - sy[0];
+                } else if (j === n - 1) {
+                  dx = sx[j] - sx[j - 1]; dy = sy[j] - sy[j - 1];
+                } else {
+                  dx = sx[j + 1] - sx[j - 1]; dy = sy[j + 1] - sy[j - 1];
+                }
+                var len = Math.hypot(dx, dy) || 1;
+                nx.push(-dy / len);
+                ny.push(dx / len);
+              }
+
+              // Arc-length distance from the head (index n-1, next to
+              // the live dot) back to each point - a continuous,
+              // physically-grounded measure of "how far back" a point
+              // is. Using it (instead of an index-based fraction like
+              // k / (n-1), which shifts every existing point whenever
+              // one is merely added or aged out, independent of any
+              // actual cursor movement) is what keeps the ribbon
+              // moving fluidly instead of visibly stepping/jumping
+              // each frame.
+              var distFromHead = new Array(n);
+              distFromHead[n - 1] = 0;
+              for (var m = n - 2; m >= 0; m--) {
+                distFromHead[m] = distFromHead[m + 1] + Math.hypot(sx[m + 1] - sx[m], sy[m + 1] - sy[m]);
+              }
+              var totalLen = distFromHead[0] || 1;
+
+              // Each point's own age also fades it, on top of its
+              // position - not instead of it. Position alone gives
+              // the head-to-tail gradient while the cursor is moving
+              // (all points are recent then, so age alone wouldn't
+              // vary across them). Age alone is what makes a
+              // *stationary* trail recede smoothly: without it, every
+              // currently-visible point tends to have been recorded
+              // within the same short recent burst, so its
+              // (position-based) opacity would hold roughly steady
+              // and then the whole trail would expire together the
+              // moment those points cross trailMs - a sudden-looking
+              // cut instead of a fade. Taking whichever of the two is
+              // more faded covers both cases.
+              var pointAgeAlpha = new Array(n);
+              for (var p = 0; p < n; p++) {
+                pointAgeAlpha[p] = Math.max(0, 1 - (now - trail[p].t) / trailMs);
+              }
+
+              var maxHalfWidth = 3;
+              var maxAlpha = 0.55;
+
+              for (var k = 1; k < n; k++) {
+                var t0 = 1 - distFromHead[k - 1] / totalLen;
+                var t1 = 1 - distFromHead[k] / totalLen;
+                var w0 = maxHalfWidth * t0;
+                var w1 = maxHalfWidth * t1;
+                var fade0 = Math.min(t0, pointAgeAlpha[k - 1]);
+                var fade1 = Math.min(t1, pointAgeAlpha[k]);
+                var segAlpha = maxAlpha * (fade0 + fade1) / 2;
+
+                ctx.beginPath();
+                ctx.moveTo(sx[k - 1] + nx[k - 1] * w0, sy[k - 1] + ny[k - 1] * w0);
+                ctx.lineTo(sx[k] + nx[k] * w1, sy[k] + ny[k] * w1);
+                ctx.lineTo(sx[k] - nx[k] * w1, sy[k] - ny[k] * w1);
+                ctx.lineTo(sx[k - 1] - nx[k - 1] * w0, sy[k - 1] - ny[k - 1] * w0);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(' + rgb + ', ' + segAlpha + ')';
+                ctx.fill();
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(mouseX, mouseY, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgb(' + rgb + ')';
+            ctx.fill();
+          }
+
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+</body>
+</html>
