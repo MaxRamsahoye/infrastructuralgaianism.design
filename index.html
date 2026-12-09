@@ -424,86 +424,76 @@
     border-bottom-color: #16a34a;
   }
 
-  /* Closing contact line, shaped like a browser tab standing on the
-     page's bottom edge. The whole tab is the link, not just the name.
-     Its fill is a registered custom property so the body and the two
-     flared corners (pseudo-elements, below) transition together. */
-  @property --contact-tab-bg {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: rgba(26, 26, 23, 0.06);
-  }
-
-  .article-content p.contact-tab-row {
-    margin-top: 80px;
-    /* Cancel .article's own 3rem padding-bottom so the tab's flat
-       bottom sits on the literal bottom edge of the page. */
-    margin-bottom: -3rem;
-  }
-
-  .article-content a.contact-tab {
-    --contact-tab-bg: rgba(26, 26, 23, 0.06);
+  /* Closing contact line as a page footer: a full-width band on the
+     page's bottom edge (same 100vw breakout as .section-band), with
+     the text aligned to the article column. The whole line is the
+     link, not just the name. */
+  .article-content .contact-footer {
+    width: 100vw;
     position: relative;
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    padding: 44px 26px 46px;
+    left: 50%;
+    margin-left: -50vw;
+    margin-top: 80px;
+    /* Cancel .article's own 3rem padding-bottom so the band reaches
+       the literal bottom edge of the page. */
+    margin-bottom: -3rem;
+    padding: 56px 6vw 64px;
+    background: rgba(26, 26, 23, 0.06);
+    border-top: 1px solid rgba(26, 26, 23, 0.12);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .article-content .contact-footer-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .article-content a.contact-footer-link {
+    display: inline-block;
     font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
     font-weight: 500;
     font-size: 1.25rem;
     line-height: 1.4;
     letter-spacing: 0;
     color: var(--fg);
-    background: var(--contact-tab-bg);
-    border: none;
-    border-radius: 12px 12px 0 0;
-    transition: --contact-tab-bg 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    border-bottom: none;
+    transition: color 0.2s ease;
   }
 
-  /* The outward-curving bottom corners of a browser tab: a 12px square
-     either side, filled with the tab colour except for a quarter
-     circle cut out of its top-outer corner. */
-  .article-content a.contact-tab::before,
-  .article-content a.contact-tab::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 12px;
-    height: 12px;
-    pointer-events: none;
-  }
-
-  .article-content a.contact-tab::before {
-    left: -12px;
-    background: radial-gradient(circle at 0 0, transparent 11.5px, var(--contact-tab-bg) 12px);
-  }
-
-  .article-content a.contact-tab::after {
-    right: -12px;
-    background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--contact-tab-bg) 12px);
-  }
-
-  .article-content a.contact-tab .contact-tab-name {
+  .article-content a.contact-footer-link .contact-footer-name {
     color: #16a34a;
+    border-bottom: 1px solid rgba(22, 163, 74, 0.35);
+    transition: border-color 0.2s ease;
   }
 
-  /* Active-tab look: green fill and text, plus a green line along the
-     top edge (an inset shadow, so it follows the rounded corners). */
-  .article-content a.contact-tab:hover,
-  .article-content a.contact-tab:focus-visible {
-    --contact-tab-bg: rgba(22, 163, 74, 0.12);
+  /* Hovering anywhere on the band (or focusing the link) tints it
+     green and turns the whole line green. */
+  .article-content .contact-footer:hover,
+  .article-content .contact-footer:focus-within {
+    background: rgba(22, 163, 74, 0.1);
+    border-top-color: #16a34a;
+  }
+
+  .article-content .contact-footer:hover a.contact-footer-link,
+  .article-content a.contact-footer-link:focus-visible {
     color: #16a34a;
-    box-shadow: inset 0 2px 0 #16a34a;
     outline: none;
   }
 
-  html.dark-theme .article-content a.contact-tab {
-    --contact-tab-bg: rgba(255, 255, 255, 0.08);
+  .article-content .contact-footer:hover .contact-footer-name,
+  .article-content a.contact-footer-link:focus-visible .contact-footer-name {
+    border-bottom-color: #16a34a;
   }
 
-  html.dark-theme .article-content a.contact-tab:hover,
-  html.dark-theme .article-content a.contact-tab:focus-visible {
-    --contact-tab-bg: rgba(22, 163, 74, 0.2);
+  html.dark-theme .article-content .contact-footer {
+    background: rgba(255, 255, 255, 0.06);
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  html.dark-theme .article-content .contact-footer:hover,
+  html.dark-theme .article-content .contact-footer:focus-within {
+    background: rgba(22, 163, 74, 0.18);
+    border-top-color: #16a34a;
   }
 
   .article-content .num {
@@ -1777,9 +1767,11 @@
         This is what I find most important, valuable and meaningful &ndash; and it is what I am seeking convergence on. If it resonates with you, I would welcome the chance to collaborate.
       </p>
 
-      <p class="contact-tab-row">
-        <a class="contact-tab" href="https://maxramsahoye.github.io/max/">Contact me via email or LinkedIn on my personal page: <span class="contact-tab-name">Max Ramsahoye</span></a>
-      </p>
+      <footer class="contact-footer">
+        <div class="contact-footer-inner">
+          <a class="contact-footer-link" href="https://maxramsahoye.github.io/max/">Contact me via email or LinkedIn on my personal page: <span class="contact-footer-name">Max Ramsahoye</span></a>
+        </div>
+      </footer>
     </div>
   </section>
 
