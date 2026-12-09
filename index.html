@@ -146,10 +146,6 @@
     height: 100vh;
     pointer-events: none;
     z-index: 99999;
-    /* Its own compositing layer, so the browser always repaints the
-       trail independently of what's beneath it (otherwise some
-       browsers can leave stale trail frames painted on the page). */
-    will-change: transform;
   }
 
   html, body {
@@ -428,76 +424,51 @@
     border-bottom-color: #16a34a;
   }
 
-  /* Closing contact line as a page footer: a full-width band on the
-     page's bottom edge (same 100vw breakout as .section-band), with
-     the text aligned to the article column. The whole line is the
-     link, not just the name. */
-  .article-content .contact-footer {
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    margin-left: -50vw;
-    margin-top: 80px;
-    /* Cancel .article's own 3rem padding-bottom so the band reaches
-       the literal bottom edge of the page. */
-    margin-bottom: -3rem;
+  /* Site footer: an ordinary block after the article. No full-bleed
+     breakout, negative margins, stacking order or JS - it spans the
+     page because it sits outside .article, and its text lines up with
+     the article column using the same 6vw padding and 760px cap.
+     Solid (opaque) colours rather than translucent tints. */
+  .site-footer {
+    margin-top: 32px;
     padding: 56px 6vw 64px;
-    background: rgba(26, 26, 23, 0.06);
-    border-top: 1px solid rgba(26, 26, 23, 0.12);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    background: #e8e5df;
+    border-top: 1px solid #d9d5ce;
   }
 
-  .article-content .contact-footer-inner {
+  html.dark-theme .site-footer {
+    background: #0f0f0f;
+    border-top-color: #262626;
+  }
+
+  .site-footer-inner {
     max-width: 760px;
     margin: 0 auto;
   }
 
-  .article-content a.contact-footer-link {
-    display: inline-block;
+  .site-footer a {
     font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
     font-weight: 500;
     font-size: 1.25rem;
     line-height: 1.4;
-    letter-spacing: 0;
     color: var(--fg);
-    border-bottom: none;
+    text-decoration: none;
     transition: color 0.2s ease;
   }
 
-  .article-content a.contact-footer-link .contact-footer-name {
+  .site-footer .site-footer-name {
     color: #16a34a;
     border-bottom: 1px solid rgba(22, 163, 74, 0.35);
-    transition: border-color 0.2s ease;
   }
 
-  /* Hovering anywhere on the band (or focusing the link) tints it
-     green and turns the whole line green. */
-  .article-content .contact-footer:hover,
-  .article-content .contact-footer:focus-within {
-    background: rgba(22, 163, 74, 0.1);
-    border-top-color: #16a34a;
-  }
-
-  .article-content .contact-footer:hover a.contact-footer-link,
-  .article-content a.contact-footer-link:focus-visible {
+  .site-footer a:hover,
+  .site-footer a:focus-visible {
     color: #16a34a;
-    outline: none;
   }
 
-  .article-content .contact-footer:hover .contact-footer-name,
-  .article-content a.contact-footer-link:focus-visible .contact-footer-name {
+  .site-footer a:hover .site-footer-name,
+  .site-footer a:focus-visible .site-footer-name {
     border-bottom-color: #16a34a;
-  }
-
-  html.dark-theme .article-content .contact-footer {
-    background: rgba(255, 255, 255, 0.06);
-    border-top-color: rgba(255, 255, 255, 0.14);
-  }
-
-  html.dark-theme .article-content .contact-footer:hover,
-  html.dark-theme .article-content .contact-footer:focus-within {
-    background: rgba(22, 163, 74, 0.18);
-    border-top-color: #16a34a;
   }
 
   .article-content .num {
@@ -1771,13 +1742,14 @@
         This is what I find most important, valuable and meaningful &ndash; and it is what I am seeking convergence on. If it resonates with you, I would welcome the chance to collaborate.
       </p>
 
-      <footer class="contact-footer">
-        <div class="contact-footer-inner">
-          <a class="contact-footer-link" href="https://maxramsahoye.github.io/max/">Contact me via email or LinkedIn on my personal page: <span class="contact-footer-name">Max Ramsahoye</span></a>
-        </div>
-      </footer>
     </div>
   </section>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="https://maxramsahoye.github.io/max/">Contact me via email or LinkedIn on my personal page: <span class="site-footer-name">Max Ramsahoye</span></a>
+    </div>
+  </footer>
 
   <nav class="mini-nav" aria-label="Article sections">
     <span class="mini-nav-hover-zone" aria-hidden="true"></span>
@@ -1875,10 +1847,6 @@
       var miniNav = document.querySelector('.mini-nav');
       var miniTitle = document.querySelector('.mini-title');
       var backToTopHoverZone = document.querySelector('.back-to-top-hover-zone');
-      // The gutter hover zones stop where it starts (see onScroll), so
-      // hovering it reveals back-to-top at the page's end instead.
-      var contactFooter = document.querySelector('.contact-footer');
-      var miniNavHoverZone = document.querySelector('.mini-nav-hover-zone');
       // In document order, matching .mini-nav-menu's own link order.
       var nodeSectionEls = ['node-fresco', 'node-hall', 'node-ehrlich', 'node-neos', 'node-sabol', 'node-yellowteaming', 'node-lifeworld']
         .map(function (id) { return document.getElementById(id); })
@@ -2113,15 +2081,6 @@
           if (progressBar) progressBar.classList.toggle('is-visible', pastHero);
         }
 
-        // The invisible gutter hover zones are fixed top-to-bottom; end
-        // them where the footer starts so they never sit over it (they
-        // made the footer's hover flicker and popped the menu/arrow).
-        if (contactFooter) {
-          var zoneBottom = Math.max(0, window.innerHeight - contactFooter.getBoundingClientRect().top) + 'px';
-          if (miniNavHoverZone) miniNavHoverZone.style.bottom = zoneBottom;
-          if (backToTopHoverZone) backToTopHoverZone.style.bottom = zoneBottom;
-        }
-
         if (miniNav && byline) {
           var bylineBottom = byline.offsetTop + byline.offsetHeight;
           miniNav.classList.toggle('is-visible', window.scrollY > bylineBottom);
@@ -2194,7 +2153,7 @@
         }
       }
 
-      [backToTop, backToTopHoverZone, contactFooter].forEach(function (el) {
+      [backToTop, backToTopHoverZone].forEach(function (el) {
         if (!el) return;
         el.addEventListener('mouseenter', function () {
           isHoveringIcon = true;
