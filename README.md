@@ -1,2 +1,2 @@
-# infrastructuralgaianism
-https://maxramsahoye.github.io/infrastructuralgaianism/
+# infrastructuralgaianism.design
+https://maxramsahoye.github.io/infrastructuralgaianism.design/
