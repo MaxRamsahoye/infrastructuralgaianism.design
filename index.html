@@ -431,6 +431,12 @@
   .article-content .contact-footer {
     width: 100vw;
     position: relative;
+    /* Above the fixed, invisible hover zones in the left/right gutters
+       (.mini-nav-hover-zone, .back-to-top-hover-zone), which otherwise
+       sit over the footer's margins: crossing the footer flickered its
+       hover state off and popped the corner menu / back-to-top arrow.
+       .back-to-top itself is raised above this (960) so it still shows. */
+    z-index: 950;
     left: 50%;
     margin-left: -50vw;
     margin-top: 80px;
@@ -580,7 +586,7 @@
     pointer-events: none;
     filter: drop-shadow(0 2px 6px rgba(26, 26, 23, 0.35));
     transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
-    z-index: 900;
+    z-index: 960;
   }
 
   .back-to-top.is-visible {
@@ -1871,6 +1877,9 @@
       var miniNav = document.querySelector('.mini-nav');
       var miniTitle = document.querySelector('.mini-title');
       var backToTopHoverZone = document.querySelector('.back-to-top-hover-zone');
+      // Sits above the hover zones at the page's end, so it reveals
+      // back-to-top itself there instead.
+      var contactFooter = document.querySelector('.contact-footer');
       // In document order, matching .mini-nav-menu's own link order.
       var nodeSectionEls = ['node-fresco', 'node-hall', 'node-ehrlich', 'node-neos', 'node-sabol', 'node-yellowteaming', 'node-lifeworld']
         .map(function (id) { return document.getElementById(id); })
@@ -2177,7 +2186,7 @@
         }
       }
 
-      [backToTop, backToTopHoverZone].forEach(function (el) {
+      [backToTop, backToTopHoverZone, contactFooter].forEach(function (el) {
         if (!el) return;
         el.addEventListener('mouseenter', function () {
           isHoveringIcon = true;
