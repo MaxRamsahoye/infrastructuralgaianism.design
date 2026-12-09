@@ -146,6 +146,10 @@
     height: 100vh;
     pointer-events: none;
     z-index: 99999;
+    /* Its own compositing layer, so the browser always repaints the
+       trail independently of what's beneath it (otherwise some
+       browsers can leave stale trail frames painted on the page). */
+    will-change: transform;
   }
 
   html, body {
@@ -431,12 +435,6 @@
   .article-content .contact-footer {
     width: 100vw;
     position: relative;
-    /* Above the fixed, invisible hover zones in the left/right gutters
-       (.mini-nav-hover-zone, .back-to-top-hover-zone), which otherwise
-       sit over the footer's margins: crossing the footer flickered its
-       hover state off and popped the corner menu / back-to-top arrow.
-       .back-to-top itself is raised above this (960) so it still shows. */
-    z-index: 950;
     left: 50%;
     margin-left: -50vw;
     margin-top: 80px;
@@ -586,7 +584,7 @@
     pointer-events: none;
     filter: drop-shadow(0 2px 6px rgba(26, 26, 23, 0.35));
     transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
-    z-index: 960;
+    z-index: 900;
   }
 
   .back-to-top.is-visible {
@@ -1877,9 +1875,10 @@
       var miniNav = document.querySelector('.mini-nav');
       var miniTitle = document.querySelector('.mini-title');
       var backToTopHoverZone = document.querySelector('.back-to-top-hover-zone');
-      // Sits above the hover zones at the page's end, so it reveals
-      // back-to-top itself there instead.
+      // The gutter hover zones stop where it starts (see onScroll), so
+      // hovering it reveals back-to-top at the page's end instead.
       var contactFooter = document.querySelector('.contact-footer');
+      var miniNavHoverZone = document.querySelector('.mini-nav-hover-zone');
       // In document order, matching .mini-nav-menu's own link order.
       var nodeSectionEls = ['node-fresco', 'node-hall', 'node-ehrlich', 'node-neos', 'node-sabol', 'node-yellowteaming', 'node-lifeworld']
         .map(function (id) { return document.getElementById(id); })
@@ -2112,6 +2111,15 @@
           var showIcons = pastHero && !isScrollIdle;
           if (backToTop) backToTop.classList.toggle('is-visible', showIcons);
           if (progressBar) progressBar.classList.toggle('is-visible', pastHero);
+        }
+
+        // The invisible gutter hover zones are fixed top-to-bottom; end
+        // them where the footer starts so they never sit over it (they
+        // made the footer's hover flicker and popped the menu/arrow).
+        if (contactFooter) {
+          var zoneBottom = Math.max(0, window.innerHeight - contactFooter.getBoundingClientRect().top) + 'px';
+          if (miniNavHoverZone) miniNavHoverZone.style.bottom = zoneBottom;
+          if (backToTopHoverZone) backToTopHoverZone.style.bottom = zoneBottom;
         }
 
         if (miniNav && byline) {
