@@ -50,6 +50,7 @@ const CSS = `
   .author a { color: inherit; }
   h1 { margin: 0 0 14pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 29pt; line-height: 1.08; }
   h1 .title-line { display: block; white-space: nowrap; }
+  h1 .title-after { margin-top: 2pt; font-size: 0.72em; font-weight: 400; letter-spacing: -0.01em; }
   .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }
   section { margin: 0 0 8pt; }
   h2 { margin: 28pt 0 9pt; font-size: 20pt; font-weight: 600; line-height: 1.2; break-after: avoid; break-inside: avoid; }
