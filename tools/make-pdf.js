@@ -13,7 +13,7 @@
 // article changes.
 //
 // The same maker as historybeginsagain.ai (tools/make-pdf.js), in this
-// site's colours: its olive band with pale text, and olive links. The essay's
+// site's colours: the greens of version 1.0: its deep green band with white text, and green links. The essay's
 // notes are its citations, so they print as numbered notes at the end.
 const path = require('path');
 const { chromium } = require('playwright');
@@ -31,7 +31,7 @@ const CSS = `
   @page {
     size: A4;
     margin: 24mm 24mm 22mm;
-    @bottom-left { content: 'infrastructuralgaianism.design'; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #3d5214; vertical-align: middle; }
+    @bottom-left { content: 'infrastructuralgaianism.design'; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #16a34a; vertical-align: middle; }
     @bottom-right { content: counter(page); font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #777; vertical-align: middle; }
   }
   @page :first {
@@ -39,7 +39,7 @@ const CSS = `
   }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; font-family: 'ET Bembo', Georgia, serif; font-size: 13.5pt; line-height: 1.42; color: #000; }
-  a { color: #3d5214; text-decoration: none; }
+  a { color: #16a34a; text-decoration: none; }
   .amp { font-style: normal; }
   /* the title on a page of its own, a little below the middle */
   .title-page { padding-top: 92mm; break-after: page; }
@@ -57,14 +57,14 @@ const CSS = `
   h4, h5 { margin: 16pt 0 5pt; font-size: 13.5pt; font-weight: 600; break-after: avoid; }
   p { margin: 0 0 9pt; orphans: 3; widows: 3; }
   /* the sections in the site's band (the Overview, then Context and Contents
-     together) on pages of their own in its olive, edge to edge, their text
+     together) on pages of their own in its green, edge to edge, their text
      centred on the page */
-  @page band { margin: 0; background: #3d5214; @bottom-left { content: none; } @bottom-right { content: none; } }
+  @page band { margin: 0; background: #15803d; @bottom-left { content: none; } @bottom-right { content: none; } }
   .band-page {
     page: band; break-before: page; break-inside: avoid;
     box-sizing: border-box; min-height: 296.5mm; padding: 24mm;
     display: flex; flex-direction: column; justify-content: center;
-    background: #3d5214; color: #eef0dd;
+    background: #15803d; color: #ffffff;
   }
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
@@ -74,8 +74,8 @@ const CSS = `
   .band-page h2 { margin-top: 0; }
   .band-page section > :last-child { margin-bottom: 0; }
   /* the darker band of the site (Context): edge to edge across its page, in
-     the darker shade of the olive */
-  .band-page section.band-alt { margin: 0 -24mm; padding: 16mm 24mm; background: #33450f; }
+     the darker shade of the green */
+  .band-page section.band-alt { margin: 0 -24mm; padding: 16mm 24mm; background: #116932; }
   /* first on its page, it runs up to the top edge: the top of the page, not
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
@@ -115,6 +115,19 @@ const CSS = `
   .gallery img { display: block; width: 100%; height: 44mm; object-fit: cover; }
   .gallery a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .gallery a:first-child:nth-last-child(odd) img { height: 70mm; }
+  /* a gallery on a page of its own fills it, its pictures in equal rows */
+  .gallery-page { break-before: page; break-after: page; }
+  .gallery-page .gallery { height: 248mm; margin: 0; grid-auto-rows: 1fr; gap: 5pt; }
+  .gallery-page .gallery a { min-height: 0; }
+  .gallery-page .gallery img,
+  .gallery-page .gallery a:first-child:nth-last-child(odd) img { height: 100%; }
+  .gallery-page + section > h2:first-child { margin-top: 0; }
+  /* the two banded sections of the site, on their washes of colour */
+  section.ig-band { margin: 10pt -8mm; padding: 8mm; }
+  #human-reasons { background: #dcedde; }
+  #node-yellowteaming { background: #fdf6e3; }
+  #node-yellowteaming figure.quote { background: #fff2cc; padding: 6pt 8pt; }
+  section.ig-band > h2:first-child { margin-top: 0; }
   figure.quote { margin: 10pt 0 12pt; }
   figure.quote blockquote { margin: 0; }
   figure.quote figcaption { margin-top: 4pt; padding-left: 15pt; font-size: 11pt; color: #555; }
@@ -122,7 +135,7 @@ const CSS = `
   ol li { padding-left: 0.2em; text-indent: 0; }
   .dash-list > li::before { content: '\\2014\\00a0\\00a0'; }
   /* the notes, numbered as in the text, at the end */
-  .fn { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.55em; vertical-align: super; line-height: 0; color: #3d5214; }
+  .fn { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.55em; vertical-align: super; line-height: 0; color: #16a34a; }
   .notes { break-before: page; font-size: 11pt; line-height: 1.4; }
   .notes ol { margin: 0; padding-left: 1.6em; }
   .notes li { margin: 0 0 5pt; padding-left: 0.2em; text-indent: 0; }
@@ -153,6 +166,14 @@ const CSS = `
     });
     // headings lose their self-links, keeping their text
     body.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
+    // each section's artwork on a page of its own, before the section: its
+    // heading then starts the next page, with its paragraphs
+    body.querySelectorAll(':scope > section > .gallery').forEach((g) => {
+      const page = document.createElement('div');
+      page.className = 'gallery-page';
+      g.parentNode.parentNode.insertBefore(page, g.parentNode);
+      page.appendChild(g);
+    });
     // the Introduction's heading is not shown on the site, so not here either
     body.querySelectorAll('#intro > h2').forEach((h) => h.remove());
     const sections = Array.from(body.children);

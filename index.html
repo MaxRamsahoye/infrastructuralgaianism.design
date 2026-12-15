@@ -509,7 +509,7 @@
       from { opacity: 0; }
     }
 
-    /* loading screen: on the cover's olive, the five triangles of the
+    /* loading screen: on version 1's green, the five triangles of the
        pentagon (the dome seen from above) place themselves one by one,
        counter-clockwise, as a ring closes around them the same way. Until
        the page is ready it plays again; then it holds a moment and fades
@@ -521,8 +521,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #3d5214;
-      color: #eef0dd;
+      background: #15803d;
+      color: #ffffff;
       transition: opacity 0.8s ease-in-out;
     }
 
@@ -1126,6 +1126,13 @@
       display: block;
     }
 
+    /* on a phone the title's lines wrap within the screen */
+    @media (max-width: 600px) {
+      .article-title .title-line {
+        white-space: normal;
+      }
+    }
+
     .article-subtitle {
       font-family: var(--serif);
       font-weight: 600;
@@ -1403,6 +1410,18 @@
       /* while hidden it lets clicks through to the down arrow it overlaps */
       pointer-events: none;
       transition: opacity 0.4s ease;
+    }
+
+    html.design-2 #intro {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    html.design-2 body.overview-shown #intro {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.3s ease 0.2s;
     }
 
     html.design-2 body.overview-shown #overview {
@@ -2462,18 +2481,19 @@
       text-underline-offset: 3px;
     }
 
-    /* ---------- Infrastructural Gaianism's olive: bands, links, accents ---------- */
-    /* the cover's colours (as on the Civilisational Papers): olive #3d5214 on #e7ead3 */
+    /* ---------- Infrastructural Gaianism's greens (as on version 1.0): bands, links, accents ---------- */
+    /* the green of version 1's links and accents (#16a34a), its deeper
+       green (#15803d) for the bands, and its pale green wash (#dcedde) */
     :root {
-      --canvas-accent: #3d5214;
-      --link-blue: #3d5214;
-      --selection-bg: rgba(61, 82, 20, 0.18);
-      --note-highlight: #e7ead3;
+      --canvas-accent: #16a34a;
+      --link-blue: #16a34a;
+      --selection-bg: rgba(22, 163, 74, 0.2);
+      --note-highlight: #dcedde;
     }
 
     :is(html.band-purple:not([data-theme]), html[data-theme="dark"]) :is(#overview, .in-band) ::selection,
     :is(html.band-purple:not([data-theme]), html[data-theme="dark"]) :is(#overview, .in-band)::selection {
-      background: rgba(231, 234, 211, 0.3);
+      background: rgba(255, 255, 255, 0.3);
       color: #ffffff;
     }
     :is(html.band-midnight, html.band-black):not([data-theme]) :is(#overview, .in-band) ::selection,
@@ -2487,31 +2507,176 @@
       color: var(--inverse-ink);
     }
 
-    /* the default band (b): the cover's olive, with its pale text */
+    /* the default band (b): version 1's deeper green, with white text */
     html.band-purple:not([data-theme]) {
-      --link-blue: #3d5214;
-      --selection-bg: rgba(61, 82, 20, 0.18);
-      --note-highlight: #e7ead3;
-      --inverse-bg: #3d5214;
-      --inverse-bg-alt: #33450f;
-      --inverse-ink: #eef0dd;
-      --inverse-link: #eef0dd;
+      --link-blue: #16a34a;
+      --selection-bg: rgba(22, 163, 74, 0.2);
+      --note-highlight: #dcedde;
+      --inverse-bg: #15803d;
+      --inverse-bg-alt: #116932;
+      --inverse-ink: #ffffff;
+      --inverse-link: #ffffff;
     }
 
     html[data-theme="dark"] {
-      --canvas-accent: #b3c77a;
-      --link-blue: #b3c77a;
-      --selection-bg: rgba(179, 199, 122, 0.3);
-      --note-highlight: #232b12;
+      --canvas-accent: #16a34a;
+      --link-blue: #16a34a;
+      --selection-bg: rgba(22, 163, 74, 0.35);
+      --note-highlight: #0f3d20;
       --rule: #333333;
-      --inverse-bg: #3d5214;
-      --inverse-bg-alt: #33450f;
-      --inverse-ink: #eef0dd;
-      --inverse-link: #eef0dd;
+      --inverse-bg: #15803d;
+      --inverse-bg-alt: #116932;
+      --inverse-ink: #ffffff;
+      --inverse-link: #ffffff;
     }
+
+    /* two sections in bands of their own, as on version 1.0: the Human
+       Reasons in its pale green (a vivid green, with white text, in the
+       dark themes), Yellow Teaming in its pale yellow (a bright yellow in
+       the dark themes, its text staying dark) */
+    .article-body section.ig-band {
+      position: relative;
+      z-index: 0;
+      padding: 104px 0;
+      --canvas-ink: var(--band-ink);
+      --muted: var(--band-muted);
+      color: var(--band-ink);
+    }
+
+    .article-body section.ig-band::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: var(--band-bg);
+      z-index: -1;
+    }
+
+    .article-body section.ig-band :is(h2, h3, blockquote, figcaption) {
+      color: inherit;
+    }
+
+    .article-body section.ig-band > h2:first-child {
+      margin-top: 0;
+    }
+
+    .article-body section.ig-band > :last-child {
+      margin-bottom: 0;
+    }
+
+    #human-reasons {
+      --band-bg: #dcedde;
+      --band-ink: #1a1a17;
+      --band-muted: #5a5a52;
+    }
+
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) #human-reasons {
+      --band-bg: #15803d;
+      --band-ink: #ffffff;
+      --band-muted: rgba(255, 255, 255, 0.75);
+      --link-blue: #ffffff;
+      --canvas-accent: #ffffff;
+    }
+
+    #human-reasons ::selection {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    #node-yellowteaming {
+      --band-bg: #fdf6e3;
+      --band-ink: #1a1a17;
+      --band-muted: #5a5a52;
+      --link-blue: #ca8a04;
+      --canvas-accent: #ca8a04;
+    }
+
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) #node-yellowteaming {
+      --band-bg: #eed202;
+      --link-blue: #1a1a17;
+      --canvas-accent: #1a1a17;
+    }
+
+    #node-yellowteaming ::selection {
+      background: #eab308;
+      color: #1a1a17;
+    }
+
+    /* the quote in Yellow Teaming on version 1's deeper yellow card */
+    #node-yellowteaming figure.quote,
+    #node-yellowteaming > blockquote {
+      background: #fff2cc;
+      padding: 20px 24px;
+      border-radius: 4px;
+    }
+
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) #node-yellowteaming :is(figure.quote, > blockquote) {
+      background: #fff2cc;
+    }
+
+    /* the fixed name, contents menu and buttons, dark while over the bright
+       yellow band in the dark themes */
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) .on-yellow {
+      --canvas-ink: #1a1a17;
+      --frame-ink: #1a1a17;
+      --muted: rgba(26, 26, 23, 0.6);
+      --link-blue: #1a1a17;
+      color: #1a1a17 !important;
+    }
+
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) .on-yellow * {
+      color: inherit !important;
+    }
+
+    /* and in white, the green accents gone, over the green band */
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) .on-green {
+      --canvas-accent: #ffffff;
+      --frame-accent: #ffffff;
+      --link-blue: #ffffff;
+    }
+
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) .on-green * {
+      color: #ffffff !important;
+    }
+
+    /* the opening screen: version 1's picture of the valley, before the
+       loading screen (at night in the dark themes) */
+    .opening {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: #15803d;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    .opening-img {
+      position: absolute;
+      inset: 0;
+      background: url("images/hero-background.jpg") 48.25% 30.5% / cover no-repeat;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    :is(html[data-theme="dark"], html[data-theme="midnight"]) .opening-img {
+      background-image: url("images/hero-background-night.jpg");
+    }
+
+    .opening.opening-loaded .opening-img {
+      opacity: 1;
+    }
+
+    .opening.opening-done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
   </style>
 </head>
 <body>
+  <div class="opening" aria-hidden="true"><div class="opening-img"></div></div>
   <div class="loader" aria-hidden="true">
     <svg viewBox="0 0 100 100">
       <!-- the ring, closing counter-clockwise from the top, as the triangles
@@ -2527,7 +2692,7 @@
       </svg>
     </svg>
   </div>
-  <noscript><style>.loader { display: none; }</style></noscript>
+  <noscript><style>.loader, .opening { display: none; }</style></noscript>
   <script>
     (function () {
       var loader = document.querySelector('.loader');
@@ -2541,8 +2706,10 @@
         if (nav && nav.type === 'back_forward') internal = true;
         if (nav && nav.type === 'reload') internal = false;   // a refresh plays it again
       } catch (e) {}
+      var opening = document.querySelector('.opening');
       if (internal) {
         loader.remove();
+        opening.remove();
         return;
       }
 
@@ -2589,11 +2756,39 @@
           }, DONE);
         });
       }
-      if (reduced) {
-        (function wait() {
-          if (ready || performance.now() - t0 >= MAX_MS) finish(); else setTimeout(wait, 60);
-        })();
-      } else play();
+      function start() {
+        t0 = performance.now();
+        if (reduced) {
+          (function wait() {
+            if (ready || performance.now() - t0 >= MAX_MS) finish(); else setTimeout(wait, 60);
+          })();
+        } else play();
+      }
+
+      // first the opening screen: version 1's picture fades in, holds, then
+      // fades away to the loading screen (a click or a key moves it on; if the
+      // picture is slow to arrive, the loading screen starts without it)
+      var OPEN_HOLD = 2200, OPEN_WAIT = 2500, opened = false, holdTimer;
+      function endOpening() {
+        if (opened) return;
+        opened = true;
+        clearTimeout(holdTimer);
+        opening.classList.add('opening-done');
+        setTimeout(function () { opening.remove(); }, 900);
+        start();
+      }
+      var night = /^(dark|midnight)$/.test(document.documentElement.getAttribute('data-theme') || '');
+      var pic = new Image();
+      pic.onload = function () {
+        if (opened) return;
+        opening.classList.add('opening-loaded');
+        holdTimer = setTimeout(endOpening, OPEN_HOLD);
+      };
+      pic.onerror = endOpening;
+      pic.src = night ? 'images/hero-background-night.jpg' : 'images/hero-background.jpg';
+      setTimeout(function () { if (!opening.classList.contains('opening-loaded')) endOpening(); }, OPEN_WAIT);
+      opening.addEventListener('click', endOpening);
+      document.addEventListener('keydown', function onKey() { document.removeEventListener('keydown', onKey); endOpening(); });
     })();
   </script>
   <div class="frame-header">
@@ -2729,9 +2924,9 @@
         <article>
           <div class="article-header">
             <p class="article-author"><a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
-            <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">Infrastructural Gaianism <span class="amp">&amp;</span></span> <span class="title-line">Decentralised Civilisation Design</span></a></h1>
-            <p class="article-subtitle">From Fresco&rsquo;s <em>City-Systems</em> to Hall&rsquo;s <em>Civium</em></p>
-            <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the abstract">
+            <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">Infrastructural Gaianism <span class="amp">&amp;</span></span> <span class="title-line">Decentralised Civilisation Design:</span> <span class="title-line">From Fresco&rsquo;s <em>City-Systems</em> to Hall&rsquo;s <em>Civium</em></span></a></h1>
+            <p class="article-subtitle">A systems-change philosophy enacting the complete redesign of society&rsquo;s foundational technical and economic infrastructure in alignment with sustainability principles.</p>
+            <button class="next-screen" type="button" data-target="intro" aria-label="Continue to the article">
               <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
                 <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
               </svg>
@@ -2739,17 +2934,6 @@
           </div>
 
           <div class="article-body">
-            <section id="overview" data-toc="off">
-              <button class="next-screen next-screen-overview" type="button" data-target="intro" aria-label="Continue to the introduction">
-                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
-                <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
-              </svg>
-              </button>
-
-              <h2><a class="heading-link" href="#overview">Abstract</a></h2>
-
-              <p>A systems-change philosophy enacting the complete redesign of society&rsquo;s foundational technical and economic infrastructure in alignment with sustainability principles.</p>
-            </section>
 
             <section id="intro">
               <h2 data-toc="Introduction"><a class="heading-link" href="#intro">Introduction</a></h2>
@@ -2785,7 +2969,7 @@
               <p>Throughout I include accompanying artwork to visually show the ecological civilisation that this movement seeks to realise. When compared with the sprawling urban landscape that I see around me, this art prompted the realisation that I could not spend my life within the society that I was born into, nor could I bring new life into the world (to start a family) until I had made the idyllic society it portrayed real.</p>
             </section>
 
-            <section id="human-reasons" data-toc="off">
+            <section id="human-reasons" class="ig-band" data-toc="off">
               <h2>Human Reasons for Infrastructural Gaianism beyond the Environmental</h2>
 
               <p><strong>Human Blood, Sweat and Tears</strong>: the world-system&rsquo;s international division of labour is exploitative with people in the West dependent on what is effectively the wage-slavery, hard labour and gratuitous suffering of other populations in the rest of the world. The neocolonial structure of our decadent Western civilisation is quite frankly a moral atrocity equivalent to the relationship between the Capitol and the districts of Panem in <em>The Hunger Games</em>. Most people resist this fact as it implicates them and their sense of being a good person. And they rationalise that they have no other choice or option, but they do (see this piece), it&rsquo;s just not as easy as doing what the society you were born into expects of you.</p>
@@ -2923,7 +3107,7 @@
               <p>Unlike <em>ReGen</em> and <em>Neos</em>, <em>OneCommunity</em> is defined by an open-source and (insofar as it is possible) non-commercial approach. Like the other projects it has a high cost: &lsquo;One Community is seeking between $20 million to $30 million in grants&hellip; for the purchase of land, startup costs, and the first two phases of the construction project for creating the example villages&rsquo;.</p>
             </section>
 
-            <section id="node-yellowteaming">
+            <section id="node-yellowteaming" class="ig-band">
               <h2 data-toc="Yellowteaming &ndash; Strategic Considerations"><em>Yellow Teaming</em>: Accounting for Potential Problems</h2>
 
               <figure class="quote"><blockquote><p>&ldquo;The &lsquo;<a href="https://consilienceproject.org/development-in-progress/#:~:text=yellow%20teaming.-,Yellow%20Teaming,such%20issues%20in%20advance%2C%20thereby%20minimizing%20the%20risk%20of%20negative%20externalities.,-The%20practice%20of" target="_blank" rel="noopener">yellow team</a>&rsquo; concept takes this idea in another direction, assessing a project and its implementation in the context of all other aspects of reality that it will touch over the full course of its lifetime. Where red teaming attempts to assure that a plan doesn&rsquo;t fail, <em>yellow teaming</em> attempts to ensure it doesn&rsquo;t cause unexpected harms or problems elsewhere. It aims to account for how our typical approaches to solution design tend to make problems worse in the long run, and provide guidance to address such issues in advance, thereby minimizing the risk of negative externalities.&rdquo;</p></blockquote><figcaption>&mdash; <a href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener">Development in Progress</a>, <em>The Consilience Project</em> (2024)</figcaption></figure>
@@ -3049,7 +3233,7 @@
       // the last section in the Overview's band: the Overview itself, or the
       // last of the sections that follow it there
       function bandEnd() {
-        var e = document.getElementById('overview');
+        var e = document.getElementById('overview') || document.querySelector('.article-header');
         while (e && e.nextElementSibling && e.nextElementSibling.classList.contains('in-band')) e = e.nextElementSibling;
         return e;
       }
@@ -3552,6 +3736,14 @@
           return r.top <= 45 && r.bottom >= 45;
         });
         document.body.classList.toggle('corner-on-band', onBand);
+        var yb = document.getElementById('node-yellowteaming').getBoundingClientRect();
+        var gb = document.getElementById('human-reasons').getBoundingClientRect();
+        document.querySelectorAll('.site-title, .corner-title, .toc, .left-controls, .scroll-top-btn, .top-nav, .progress-ring').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var mid = r.top + r.height / 2;
+          el.classList.toggle('on-yellow', r.height > 0 && mid >= yb.top && mid <= yb.bottom);
+          el.classList.toggle('on-green', r.height > 0 && mid >= gb.top && mid <= gb.bottom);
+        });
         document.body.classList.toggle('footer-in-view', footerInView);
       }
 
@@ -3659,7 +3851,7 @@
       // screen where it is in design 1
       var firstHeader = document.querySelector('.article-header');
       var firstArrow = firstHeader.querySelector('.next-screen');
-      var overviewEl = document.getElementById('overview');
+      var overviewEl = document.getElementById('intro');
       function placeOverview() {
         overviewEl.style.marginTop = '';
         if (!isDesign2()) return;
@@ -3676,7 +3868,7 @@
       placeOverview();
 
       function goTo(btn) {
-        if (btn.dataset.target === 'overview' && isDesign2()) {
+        if (btn.dataset.target === 'intro' && isDesign2()) {
           // fade the Overview in and move down to the top of its band
           showOverview();
           animateScrollTo(overviewEl.getBoundingClientRect().top + window.scrollY, 900);
@@ -4089,6 +4281,6 @@
       });
     })();
   </script>
-  <script src="assets/tools.js?v=16371991" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
+  <script src="assets/tools.js?v=16371991" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until=".article-header"></script>
 </body>
 </html>

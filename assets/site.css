@@ -806,35 +806,35 @@ html.hide-scrollbar::-webkit-scrollbar {
   -webkit-text-stroke: 0.35px currentColor;
 }
 
-/* ---------- Infrastructural Gaianism's olive: bands, links, accents ---------- */
+/* ---------- Infrastructural Gaianism's greens (as on version 1.0): bands, links, accents ---------- */
 :root {
-  --link-blue: #3d5214;
-  --selection-bg: rgba(61, 82, 20, 0.18);
+  --link-blue: #16a34a;
+  --selection-bg: rgba(22, 163, 74, 0.18);
 }
 
-/* the default band (b): the cover's olive, with pale text */
+/* the default band (b): version 1's deeper green, with pale text */
 html.band-purple:not([data-theme]) {
-  --link-blue: #3d5214;
-  --selection-bg: rgba(61, 82, 20, 0.18);
-  --inverse-bg: #3d5214;
-  --inverse-ink: #eef0dd;
-  --band-bg: #3d5214;
+  --link-blue: #16a34a;
+  --selection-bg: rgba(22, 163, 74, 0.18);
+  --inverse-bg: #15803d;
+  --inverse-ink: #ffffff;
+  --band-bg: #15803d;
 }
 
 html[data-theme="dark"] {
-  --link-blue: #b3c77a;
-  --selection-bg: rgba(179, 199, 122, 0.3);
-  --band-bg: #3d5214;
-  --inverse-bg: #3d5214;
-  --inverse-ink: #eef0dd;
+  --link-blue: #16a34a;
+  --selection-bg: rgba(22, 163, 74, 0.3);
+  --band-bg: #15803d;
+  --inverse-bg: #15803d;
+  --inverse-ink: #ffffff;
 }
 
-/* on an olive band: pale text, links and controls */
+/* on a green band: pale text, links and controls */
 html.band-purple:not([data-theme]) :is(.on-band, .back-arrow, .theme-toggle, .top-nav, .over-band),
 html[data-theme="dark"] :is(.on-band, .back-arrow, .theme-toggle, .top-nav, .over-band) {
-  --canvas-ink: #eef0dd;
-  --muted: rgba(238, 240, 221, 0.65);
-  --link-blue: #eef0dd;
+  --canvas-ink: #ffffff;
+  --muted: rgba(255, 255, 255, 0.65);
+  --link-blue: #ffffff;
   --selection-bg: rgba(255, 255, 255, 0.3);
 }
 
@@ -852,8 +852,8 @@ html[data-theme="dark"] .genealogy-top .abstract-notes li::before {
 /* ---------- sidenotes on the Supplements, in the article's style ----------
    (assets/site.js numbers them; the page's own .essay-note styles are
    overridden here, so the notes read as the article's do) */
-:root { --note-highlight: #e7ead3; }
-html[data-theme="dark"] { --note-highlight: #232b12; }
+:root { --note-highlight: #dcedde; }
+html[data-theme="dark"] { --note-highlight: #0f3d20; }
 
 .essay .sn-ref {
   margin-left: 1px;
