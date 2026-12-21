@@ -60,109 +60,112 @@
   <link href="../assets/site.css?v=294e3e07" rel="stylesheet">
   <style>
     /* the landscape: a band at the top with the title and subtitle, then
-       the entries by kind, each its linked name with who, where and when
-       beneath, and a link to where the essay takes it up */
-    .rl-top {
+       the paradigms as a grid of cards, each its name, a line on what it
+       is and its source, the whole card opening the source; the first
+       across the row, the rest in pairs */
+    .ls-top {
       background: var(--band-bg);
-      padding: 168px 24px 72px;
+      padding: 168px 24px 88px;
     }
-    .rl-top-inner,
-    .rl-main {
-      max-width: 760px;
+    .ls-top-inner,
+    .ls-main {
+      max-width: 920px;
       margin: 0 auto;
     }
-    .rl-top .page-title { margin: 0 0 16px; }
-    .rl-top .page-intro { margin: 0 0 40px; }
-    .rl-count {
-      margin: 0 0 14px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.75;
-    }
-    .rl-contents {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      columns: 3;
-      column-gap: 32px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-    .rl-contents li { break-inside: avoid; margin: 0 0 6px; padding-left: 1.3em; text-indent: -1.3em; }
-    .rl-contents li::before { content: '\2014\00a0\00a0'; }
-    .rl-contents a { color: inherit; text-decoration: none; }
-    .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 700px) { .rl-contents { columns: 2; } }
-    @media (max-width: 600px) { .rl-contents { columns: 1; } }
-    .rl-main {
-      padding: 24px 24px 128px;
+    .ls-top .page-title { margin: 0 0 16px; }
+    .ls-top .page-intro { margin: 0; }
+    .ls-main {
+      padding: 72px 24px 144px;
       box-sizing: content-box;
     }
-    .rl-section { scroll-margin-top: 40px; }
-    .rl-section h2 {
-      margin: 64px 0 8px;
-      font-family: var(--serif);
-      font-size: 30px;
-      font-weight: 400;
-      font-style: italic;
-      line-height: 1.2;
-      font-synthesis: none;
-      -webkit-text-stroke: 0.7px currentColor;
+    .ls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
     }
-    .rl-section h2 a { color: inherit; text-decoration: none; }
-    .rl-note {
-      margin: 0 0 8px;
-      font-size: 20px;
-      line-height: 1.4;
+    .ls-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 32px 32px 28px;
+      min-height: 220px;
+      box-sizing: border-box;
+      background: var(--note-highlight);
+      border-top: 2px solid var(--link-blue);
       color: var(--canvas-ink);
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.25s ease;
     }
-    .rl-list { list-style: none; margin: 20px 0 0; padding: 0; }
-    .rl-entry {
-      margin: 0 0 20px;
-      padding-left: 1.3em;
-      text-indent: -1.3em;
+    /* the card's words in the page's ink, not the colour of links */
+    html a.ls-card[href],
+    html.colour a.ls-card[href] {
+      color: var(--canvas-ink);
+      text-decoration: none;
     }
-    .rl-entry::before {
-      content: '\2014\00a0\00a0';
+    .ls-card:hover,
+    .ls-card:focus-visible {
+      background: color-mix(in srgb, var(--note-highlight) 82%, var(--link-blue));
+      transform: translateY(-2px);
+    }
+    .ls-card:first-child {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+    .ls-num {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
       color: var(--link-blue);
     }
-    .rl-entry > * { text-indent: 0; }
-    .rl-title {
+    .ls-name {
       font-family: var(--serif);
-      font-size: 21px;
-      line-height: 1.35;
-      color: var(--canvas-ink);
-      text-decoration: underline;
-      text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+      font-size: 30px;
+      font-style: italic;
+      line-height: 1.15;
+      font-synthesis: none;
+      -webkit-text-stroke: 0.5px currentColor;
     }
-    .rl-title:hover { color: var(--link-blue); text-decoration-color: currentColor; }
-    .rl-meta {
-      display: block;
-      margin-top: 8px;
+    .ls-card:first-child .ls-name { font-size: 38px; }
+    .ls-desc {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .ls-source {
+      margin-top: auto;
+      padding-top: 8px;
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.45;
-      color: var(--canvas-ink);
+      opacity: 0.8;
     }
-    .rl-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-    .rl-meta a.rl-essay { color: var(--link-blue); }
+    .ls-arrow {
+      width: 10px;
+      height: 10px;
+      margin-left: 7px;
+      vertical-align: 0;
+      color: var(--link-blue);
+      transition: transform 0.25s ease;
+    }
+    .ls-card:hover .ls-arrow { transform: translate(2px, -2px); }
+    html[data-theme="dark"] .ls-card { border-top-color: #16a34a; }
+    @media (max-width: 700px) {
+      .ls-grid { grid-template-columns: 1fr; gap: 16px; }
+      .ls-card { min-height: 0; padding: 26px 24px 22px; }
+      .ls-name, .ls-card:first-child .ls-name { font-size: 27px; }
+      .ls-desc { font-size: 19px; }
+    }
     @media (max-width: 600px) {
-      .rl-top { padding-top: 156px; }
-      .rl-title { font-size: 19px; }
-      .rl-section h2 { font-size: 26px; }
+      .ls-top { padding-top: 156px; padding-bottom: 64px; }
+      .ls-main { padding-top: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ls-card, .ls-arrow { transition: none; }
+      .ls-card:hover { transform: none; }
     }
     .page-main { max-width: none; padding: 0 !important; margin: 0 !important; }
     .site-footer { display: none !important; }
-    /* the corner name and buttons in white over the green band */
-    html:not([data-theme]) :is(.site-title, .scroll-top-btn).over-rl-band {
-      --canvas-ink: var(--inverse-ink);
-      color: var(--inverse-ink);
-    }
   </style>
 </head>
 <body class="genealogy-page landscape-page">
@@ -173,216 +176,58 @@
     </svg>
   </a>
   <main class="page-main">
-    <div class="rl-top on-band">
-      <div class="rl-top-inner">
+    <div class="ls-top on-band">
+      <div class="ls-top-inner">
         <h1 class="page-title"><a class="heading-link title-top" href="#">Landscape</a></h1>
         <p class="page-intro">Parallel systems of thought, movements, organisations and projects</p>
-        <p class="rl-count">40 entries in 5 sections</p>
-        <ul class="rl-contents" aria-label="Sections">
-          <li><a href="#paradigms">Paradigms</a></li>
-          <li><a href="#systems-of-thought">Systems of Thought</a></li>
-          <li><a href="#movements">Movements</a></li>
-          <li><a href="#organisations">Organisations</a></li>
-          <li><a href="#projects">Projects</a></li>
-        </ul>
       </div>
     </div>
 
-    <div class="rl-main">
-      <section class="rl-section" id="paradigms">
-        <h2><a class="heading-link" href="#paradigms">Paradigms</a></h2>
-        <p class="rl-note">Whole-system worldviews running in parallel: of ecology, economy, production and community.</p>
-        <ul class="rl-list">
-          <li class="rl-entry">
-            <a class="rl-title" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener">Regenerative Accelerationism</a>
-            <span class="rl-meta">Accelerating regenerative coordination faster than extractive coordination &middot; Gregory Landua and John Ash on <em>Humans On The Loop</em> (Michael Garfield)</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://retribalize.substack.com/" target="_blank" rel="noopener">Retribalise</a>
-            <span class="rl-meta">ReTribalize Project &middot; building sovereign communities, new towns and new culture</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener">Cosmolocalism</a>
-            <span class="rl-meta">&lsquo;Design global, manufacture local&rsquo; &middot; Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener">Commons Transition</a>
-            <span class="rl-meta">Michel Bauwens, Vasilis Kostakis et al &middot; <em>Commons Transition and P2P</em>, Transnational Institute (2017)</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://capitalinstitute.org/" target="_blank" rel="noopener">Regenerative Economics</a>
-            <span class="rl-meta">John Fullerton &middot; Capital Institute</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener">Bioregionalism</a>
-            <span class="rl-meta">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener">Deep Ecology</a>
-            <span class="rl-meta">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="rl-section" id="systems-of-thought">
-        <h2><a class="heading-link" href="#systems-of-thought">Systems of Thought</a></h2>
-        <p class="rl-note">The ideas the movement draws on: of economies, ecologies and the design of whole systems.</p>
-        <ul class="rl-list">
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.resourcebasedeconomy.org/about/city-with-a-purpose/" target="_blank" rel="noopener">Resource-Based Economy</a>
-            <span class="rl-meta">Jacque Fresco &middot; The Venus Project &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener">Gaia Philosophy</a>
-            <span class="rl-meta">The Earth as a single self-regulating living system &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://en.wikipedia.org/wiki/Technogaianism" target="_blank" rel="noopener">Technogaianism</a>
-            <span class="rl-meta">Technology in the service of restoring the environment &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.sciencedirect.com/science/article/pii/S0921800919310067" target="_blank" rel="noopener">The Economic Superorganism</a>
-            <span class="rl-meta">Nate Hagens &middot; <em>Ecological Economics</em> (2020) &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.gameb.wiki/index.php?title=Game_B" target="_blank" rel="noopener">Game B</a>
-            <span class="rl-meta">A post-rivalrous civilisational game, against the &lsquo;Game A&rsquo; of the present &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://wiki.p2pfoundation.net/Sublinear_vs._Superlinear_Scaling" target="_blank" rel="noopener">Superlinear Scaling</a>
-            <span class="rl-meta">Geoffrey West &middot; <em>Scale</em> (2017) &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://theportal.wiki/wiki/Embedded_Growth_Obligations" target="_blank" rel="noopener">Embedded Growth Obligations</a>
-            <span class="rl-meta">Eric Weinstein &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://en.wikipedia.org/wiki/Viable_system_model" target="_blank" rel="noopener">Viable System Model</a>
-            <span class="rl-meta">Stafford Beer &middot; the cybernetics of self-regulating organisations &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://integralcollective.io/documents/whitepaper.html" target="_blank" rel="noopener">Integral</a>
-            <span class="rl-meta">Integral Collective &middot; <em>Integral White Paper</em> (2025) &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://lifeitself.org/blog/deliberately-developmental-spaces-a-key-to-addressing-the-metacrisis" target="_blank" rel="noopener">Deliberately Developmental Spaces</a>
-            <span class="rl-meta">Life Itself &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="rl-section" id="movements">
-        <h2><a class="heading-link" href="#movements">Movements</a></h2>
-        <p class="rl-note">The wider currents the projects belong to.</p>
-        <ul class="rl-list">
-          <li class="rl-entry">
-            <a class="rl-title" href="https://ecovillage.org/" target="_blank" rel="noopener">Ecovillages</a>
-            <span class="rl-meta">Global Ecovillage Network</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://transitionnetwork.org/" target="_blank" rel="noopener">Transition Towns</a>
-            <span class="rl-meta">Transition Network</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener">Solarpunk</a>
-            <span class="rl-meta">An art and literary movement imagining a sustainable, ecological future</span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.gameb.wiki/index.php?title=Game_B" target="_blank" rel="noopener">Game B</a>
-            <span class="rl-meta">Game B wiki &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://medium.com/@memetic007/a-journey-to-gameb-4fb13772bcf3" target="_blank" rel="noopener">Proto-B</a>
-            <span class="rl-meta">Prototype Game B communities, built from the local scale up &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="rl-section" id="organisations">
-        <h2><a class="heading-link" href="#organisations">Organisations</a></h2>
-        <p class="rl-note">The groups doing the research, design and building.</p>
-        <ul class="rl-list">
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.thevenusproject.com/" target="_blank" rel="noopener">The Venus Project</a>
-            <span class="rl-meta">Jacque Fresco and Roxanne Meadows &middot; Venus, Florida &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.thevenusproject.com/center-for-resource-management/" target="_blank" rel="noopener">The Center for Resource Management</a>
-            <span class="rl-meta">The Venus Project &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.regenvillages.com/" target="_blank" rel="noopener">ReGen Villages</a>
-            <span class="rl-meta">James Ehrlich &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://futurethinkers.org/village/" target="_blank" rel="noopener">Future Thinkers</a>
-            <span class="rl-meta">Euvie Ivanova and Mike Gilliland &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.neos.center/" target="_blank" rel="noopener">Center for a New Humanity</a>
-            <span class="rl-meta">Neos &middot; <a class="rl-essay" href="../#node-neos">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://onecommunityglobal.org/" target="_blank" rel="noopener">One Community</a>
-            <span class="rl-meta">Jae Sabol &middot; <a class="rl-essay" href="../#node-sabol">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://consilienceproject.org/" target="_blank" rel="noopener">The Consilience Project</a>
-            <span class="rl-meta">Sensemaking on the metacrisis &middot; source of <em>yellow teaming</em> &middot; <a class="rl-essay" href="../#node-yellowteaming">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://integralcollective.io/" target="_blank" rel="noopener">Integral Collective</a>
-            <span class="rl-meta">The <em>Integral</em> economic model &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://lifeitself.org/" target="_blank" rel="noopener">Life Itself</a>
-            <span class="rl-meta">Deliberately developmental spaces &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://p2pfoundation.net/" target="_blank" rel="noopener">P2P Foundation</a>
-            <span class="rl-meta">Peer-to-peer production and the commons</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="rl-section" id="projects">
-        <h2><a class="heading-link" href="#projects">Projects</a></h2>
-        <p class="rl-note">Designs for and attempts at the new settlements themselves.</p>
-        <ul class="rl-list">
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.thevenusproject.com/resource-based-economy/environment/circular-city/" target="_blank" rel="noopener">City-Systems</a>
-            <span class="rl-meta">Jacque Fresco &middot; The Venus Project (1985) &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener">The Civium Project</a>
-            <span class="rl-meta">Jordan Hall (2020) &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.academia.edu/36299899/ReGen_Villages_Integrated_Village_Designs_for_Thriving_Regenerative_Communities" target="_blank" rel="noopener">ReGen Villages</a>
-            <span class="rl-meta">James Ehrlich (2015, 2026+) &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.regenvillages.com/" target="_blank" rel="noopener">VillageOS</a>
-            <span class="rl-meta">ReGen Villages &middot; an operating system for ecovillages &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://futurethinkers.org/village/" target="_blank" rel="noopener">Future Thinkers Smart Village</a>
-            <span class="rl-meta">Future Thinkers with ReGen Villages &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://neos.life/" target="_blank" rel="noopener">Neos Village</a>
-            <span class="rl-meta">Vincent Daranyi and Karen Aiyana Birch &middot; Alentejo, Portugal (2023&ndash;2028) &middot; <a class="rl-essay" href="../#node-neos">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://onecommunityglobal.org/" target="_blank" rel="noopener">OneCommunityGlobal</a>
-            <span class="rl-meta">Jae Sabol (2010) &middot; <a class="rl-essay" href="../#node-sabol">in the essay</a></span>
-          </li>
-          <li class="rl-entry">
-            <a class="rl-title" href="https://www.filmsforaction.org/watch/project-cybersyn/" target="_blank" rel="noopener">Project Cybersyn</a>
-            <span class="rl-meta">Stafford Beer &middot; Chile (1971&ndash;1973) &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
-          </li>
-        </ul>
-      </section>
+    <div class="ls-main">
+      <div class="ls-grid">
+        <a class="ls-card" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener">
+          <span class="ls-num">01</span>
+          <span class="ls-name">Regenerative Accelerationism</span>
+          <span class="ls-desc">Accelerating regenerative coordination faster than extractive coordination.</span>
+          <span class="ls-source">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em><svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+        <a class="ls-card" href="https://retribalize.substack.com/" target="_blank" rel="noopener">
+          <span class="ls-num">02</span>
+          <span class="ls-name">Retribalise</span>
+          <span class="ls-desc">Building sovereign communities, new towns and new culture.</span>
+          <span class="ls-source">ReTribalize Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+        <a class="ls-card" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener">
+          <span class="ls-num">03</span>
+          <span class="ls-name">Cosmolocalism</span>
+          <span class="ls-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</span>
+          <span class="ls-source">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+        <a class="ls-card" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener">
+          <span class="ls-num">04</span>
+          <span class="ls-name">Commons Transition</span>
+          <span class="ls-desc">Policy and strategy for the transition to a commons-centred society.</span>
+          <span class="ls-source">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+        <a class="ls-card" href="https://capitalinstitute.org/" target="_blank" rel="noopener">
+          <span class="ls-num">05</span>
+          <span class="ls-name">Regenerative Economics</span>
+          <span class="ls-desc">An economy and financial system patterned on the principles of living systems.</span>
+          <span class="ls-source">John Fullerton &middot; Capital Institute<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+        <a class="ls-card" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener">
+          <span class="ls-num">06</span>
+          <span class="ls-name">Bioregionalism</span>
+          <span class="ls-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</span>
+          <span class="ls-source">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+        <a class="ls-card" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener">
+          <span class="ls-num">07</span>
+          <span class="ls-name">Deep Ecology</span>
+          <span class="ls-desc">The intrinsic worth of all living beings, beyond their use to humans.</span>
+          <span class="ls-source">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
+        </a>
+      </div>
     </div>
   </main>
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
