@@ -85,7 +85,7 @@
       margin: 0;
       padding: 0;
       list-style: none;
-      columns: 2;
+      columns: 3;
       column-gap: 32px;
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 16px;
@@ -95,6 +95,7 @@
     .rl-contents li::before { content: '\2014\00a0\00a0'; }
     .rl-contents a { color: inherit; text-decoration: none; }
     .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 700px) { .rl-contents { columns: 2; } }
     @media (max-width: 600px) { .rl-contents { columns: 1; } }
     .rl-main {
       padding: 24px 24px 128px;
@@ -176,8 +177,9 @@
       <div class="rl-top-inner">
         <h1 class="page-title"><a class="heading-link title-top" href="#">Landscape</a></h1>
         <p class="page-intro">Parallel systems of thought, movements, organisations and projects</p>
-        <p class="rl-count">33 entries in 4 sections</p>
+        <p class="rl-count">40 entries in 5 sections</p>
         <ul class="rl-contents" aria-label="Sections">
+          <li><a href="#paradigms">Paradigms</a></li>
           <li><a href="#systems-of-thought">Systems of Thought</a></li>
           <li><a href="#movements">Movements</a></li>
           <li><a href="#organisations">Organisations</a></li>
@@ -187,6 +189,41 @@
     </div>
 
     <div class="rl-main">
+      <section class="rl-section" id="paradigms">
+        <h2><a class="heading-link" href="#paradigms">Paradigms</a></h2>
+        <p class="rl-note">Whole-system worldviews running in parallel: of ecology, economy, production and community.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener">Regenerative Accelerationism</a>
+            <span class="rl-meta">Accelerating regenerative coordination faster than extractive coordination &middot; Gregory Landua and John Ash on <em>Humans On The Loop</em> (Michael Garfield)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://retribalize.substack.com/" target="_blank" rel="noopener">Retribalise</a>
+            <span class="rl-meta">ReTribalize Project &middot; building sovereign communities, new towns and new culture</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener">Cosmolocalism</a>
+            <span class="rl-meta">&lsquo;Design global, manufacture local&rsquo; &middot; Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener">Commons Transition</a>
+            <span class="rl-meta">Michel Bauwens, Vasilis Kostakis et al &middot; <em>Commons Transition and P2P</em>, Transnational Institute (2017)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://capitalinstitute.org/" target="_blank" rel="noopener">Regenerative Economics</a>
+            <span class="rl-meta">John Fullerton &middot; Capital Institute</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener">Bioregionalism</a>
+            <span class="rl-meta">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener">Deep Ecology</a>
+            <span class="rl-meta">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)</span>
+          </li>
+        </ul>
+      </section>
+
       <section class="rl-section" id="systems-of-thought">
         <h2><a class="heading-link" href="#systems-of-thought">Systems of Thought</a></h2>
         <p class="rl-note">The ideas the movement draws on: of economies, ecologies and the design of whole systems.</p>
