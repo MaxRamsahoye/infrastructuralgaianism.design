@@ -127,7 +127,6 @@ const CSS = `
   section.ig-band { margin: 10pt -8mm; padding: 8mm; }
   #human-reasons { background: #dcedde; }
   #node-yellowteaming { background: #fdf6e3; }
-  #node-yellowteaming figure.quote { background: #fff2cc; padding: 6pt 8pt; }
   section.ig-band > h2:first-child { margin-top: 0; }
   figure.quote { margin: 10pt 0 12pt; }
   figure.quote blockquote { margin: 0; }
