@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The landscape around Infrastructural Gaianism: parallel systems of thought, movements, organisations and projects.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=4" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=4">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=4">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=4">
+  <script>
+    try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // a refresh always lands at the top of the page, even with a section in the address
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (navType === 'reload') window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    } catch (e) {}
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('igd.theme');
+      // a theme chosen with t holds only until the system setting changes
+      if (t && localStorage.getItem('igd.themeSystem') !== sys) { t = null; localStorage.removeItem('igd.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('igd.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+      if (localStorage.getItem('igd.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): midnight purple by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('igd.bandColour') || 'purple';
+      if (band === 'purple' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Landscape — Infrastructural Gaianism</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Infrastructural Gaianism">
+  <meta property="og:title" content="Landscape — Infrastructural Gaianism">
+  <meta property="og:description" content="The landscape around Infrastructural Gaianism: parallel systems of thought, movements, organisations and projects.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/infrastructuralgaianism.design/landscape/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/infrastructuralgaianism.design/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A pentagon of five triangles inside a green ring">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=294e3e07" rel="stylesheet">
+  <style>
+    /* the landscape: a band at the top with the title and subtitle, then
+       the entries by kind, each its linked name with who, where and when
+       beneath, and a link to where the essay takes it up */
+    .rl-top {
+      background: var(--band-bg);
+      padding: 168px 24px 72px;
+    }
+    .rl-top-inner,
+    .rl-main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-top .page-title { margin: 0 0 16px; }
+    .rl-top .page-intro { margin: 0 0 40px; }
+    .rl-count {
+      margin: 0 0 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-contents {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      columns: 2;
+      column-gap: 32px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .rl-contents li { break-inside: avoid; margin: 0 0 6px; padding-left: 1.3em; text-indent: -1.3em; }
+    .rl-contents li::before { content: '\2014\00a0\00a0'; }
+    .rl-contents a { color: inherit; text-decoration: none; }
+    .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 600px) { .rl-contents { columns: 1; } }
+    .rl-main {
+      padding: 24px 24px 128px;
+      box-sizing: content-box;
+    }
+    .rl-section { scroll-margin-top: 40px; }
+    .rl-section h2 {
+      margin: 64px 0 8px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      font-synthesis: none;
+      -webkit-text-stroke: 0.7px currentColor;
+    }
+    .rl-section h2 a { color: inherit; text-decoration: none; }
+    .rl-note {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--canvas-ink);
+    }
+    .rl-list { list-style: none; margin: 20px 0 0; padding: 0; }
+    .rl-entry {
+      margin: 0 0 20px;
+      padding-left: 1.3em;
+      text-indent: -1.3em;
+    }
+    .rl-entry::before {
+      content: '\2014\00a0\00a0';
+      color: var(--link-blue);
+    }
+    .rl-entry > * { text-indent: 0; }
+    .rl-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--canvas-ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .rl-title:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+    .rl-meta {
+      display: block;
+      margin-top: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--canvas-ink);
+    }
+    .rl-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .rl-meta a.rl-essay { color: var(--link-blue); }
+    @media (max-width: 600px) {
+      .rl-top { padding-top: 156px; }
+      .rl-title { font-size: 19px; }
+      .rl-section h2 { font-size: 26px; }
+    }
+    .page-main { max-width: none; padding: 0 !important; margin: 0 !important; }
+    .site-footer { display: none !important; }
+    /* the corner name and buttons in white over the green band */
+    html:not([data-theme]) :is(.site-title, .scroll-top-btn).over-rl-band {
+      --canvas-ink: var(--inverse-ink);
+      color: var(--inverse-ink);
+    }
+  </style>
+</head>
+<body class="genealogy-page landscape-page">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+  <main class="page-main">
+    <div class="rl-top on-band">
+      <div class="rl-top-inner">
+        <h1 class="page-title"><a class="heading-link title-top" href="#">Landscape</a></h1>
+        <p class="page-intro">Parallel systems of thought, movements, organisations and projects</p>
+        <p class="rl-count">33 entries in 4 sections</p>
+        <ul class="rl-contents" aria-label="Sections">
+          <li><a href="#systems-of-thought">Systems of Thought</a></li>
+          <li><a href="#movements">Movements</a></li>
+          <li><a href="#organisations">Organisations</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rl-main">
+      <section class="rl-section" id="systems-of-thought">
+        <h2><a class="heading-link" href="#systems-of-thought">Systems of Thought</a></h2>
+        <p class="rl-note">The ideas the movement draws on: of economies, ecologies and the design of whole systems.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.resourcebasedeconomy.org/about/city-with-a-purpose/" target="_blank" rel="noopener">Resource-Based Economy</a>
+            <span class="rl-meta">Jacque Fresco &middot; The Venus Project &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener">Gaia Philosophy</a>
+            <span class="rl-meta">The Earth as a single self-regulating living system &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://en.wikipedia.org/wiki/Technogaianism" target="_blank" rel="noopener">Technogaianism</a>
+            <span class="rl-meta">Technology in the service of restoring the environment &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.sciencedirect.com/science/article/pii/S0921800919310067" target="_blank" rel="noopener">The Economic Superorganism</a>
+            <span class="rl-meta">Nate Hagens &middot; <em>Ecological Economics</em> (2020) &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.gameb.wiki/index.php?title=Game_B" target="_blank" rel="noopener">Game B</a>
+            <span class="rl-meta">A post-rivalrous civilisational game, against the &lsquo;Game A&rsquo; of the present &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://wiki.p2pfoundation.net/Sublinear_vs._Superlinear_Scaling" target="_blank" rel="noopener">Superlinear Scaling</a>
+            <span class="rl-meta">Geoffrey West &middot; <em>Scale</em> (2017) &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://theportal.wiki/wiki/Embedded_Growth_Obligations" target="_blank" rel="noopener">Embedded Growth Obligations</a>
+            <span class="rl-meta">Eric Weinstein &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://en.wikipedia.org/wiki/Viable_system_model" target="_blank" rel="noopener">Viable System Model</a>
+            <span class="rl-meta">Stafford Beer &middot; the cybernetics of self-regulating organisations &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://integralcollective.io/documents/whitepaper.html" target="_blank" rel="noopener">Integral</a>
+            <span class="rl-meta">Integral Collective &middot; <em>Integral White Paper</em> (2025) &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://lifeitself.org/blog/deliberately-developmental-spaces-a-key-to-addressing-the-metacrisis" target="_blank" rel="noopener">Deliberately Developmental Spaces</a>
+            <span class="rl-meta">Life Itself &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="movements">
+        <h2><a class="heading-link" href="#movements">Movements</a></h2>
+        <p class="rl-note">The wider currents the projects belong to.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://ecovillage.org/" target="_blank" rel="noopener">Ecovillages</a>
+            <span class="rl-meta">Global Ecovillage Network</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://transitionnetwork.org/" target="_blank" rel="noopener">Transition Towns</a>
+            <span class="rl-meta">Transition Network</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener">Solarpunk</a>
+            <span class="rl-meta">An art and literary movement imagining a sustainable, ecological future</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.gameb.wiki/index.php?title=Game_B" target="_blank" rel="noopener">Game B</a>
+            <span class="rl-meta">Game B wiki &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://medium.com/@memetic007/a-journey-to-gameb-4fb13772bcf3" target="_blank" rel="noopener">Proto-B</a>
+            <span class="rl-meta">Prototype Game B communities, built from the local scale up &middot; <a class="rl-essay" href="../#intro">in the essay</a></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="organisations">
+        <h2><a class="heading-link" href="#organisations">Organisations</a></h2>
+        <p class="rl-note">The groups doing the research, design and building.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.thevenusproject.com/" target="_blank" rel="noopener">The Venus Project</a>
+            <span class="rl-meta">Jacque Fresco and Roxanne Meadows &middot; Venus, Florida &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.thevenusproject.com/center-for-resource-management/" target="_blank" rel="noopener">The Center for Resource Management</a>
+            <span class="rl-meta">The Venus Project &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.regenvillages.com/" target="_blank" rel="noopener">ReGen Villages</a>
+            <span class="rl-meta">James Ehrlich &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://futurethinkers.org/village/" target="_blank" rel="noopener">Future Thinkers</a>
+            <span class="rl-meta">Euvie Ivanova and Mike Gilliland &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.neos.center/" target="_blank" rel="noopener">Center for a New Humanity</a>
+            <span class="rl-meta">Neos &middot; <a class="rl-essay" href="../#node-neos">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://onecommunityglobal.org/" target="_blank" rel="noopener">One Community</a>
+            <span class="rl-meta">Jae Sabol &middot; <a class="rl-essay" href="../#node-sabol">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/" target="_blank" rel="noopener">The Consilience Project</a>
+            <span class="rl-meta">Sensemaking on the metacrisis &middot; source of <em>yellow teaming</em> &middot; <a class="rl-essay" href="../#node-yellowteaming">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://integralcollective.io/" target="_blank" rel="noopener">Integral Collective</a>
+            <span class="rl-meta">The <em>Integral</em> economic model &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://lifeitself.org/" target="_blank" rel="noopener">Life Itself</a>
+            <span class="rl-meta">Deliberately developmental spaces &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://p2pfoundation.net/" target="_blank" rel="noopener">P2P Foundation</a>
+            <span class="rl-meta">Peer-to-peer production and the commons</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="projects">
+        <h2><a class="heading-link" href="#projects">Projects</a></h2>
+        <p class="rl-note">Designs for and attempts at the new settlements themselves.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.thevenusproject.com/resource-based-economy/environment/circular-city/" target="_blank" rel="noopener">City-Systems</a>
+            <span class="rl-meta">Jacque Fresco &middot; The Venus Project (1985) &middot; <a class="rl-essay" href="../#node-fresco">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener">The Civium Project</a>
+            <span class="rl-meta">Jordan Hall (2020) &middot; <a class="rl-essay" href="../#node-hall">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.academia.edu/36299899/ReGen_Villages_Integrated_Village_Designs_for_Thriving_Regenerative_Communities" target="_blank" rel="noopener">ReGen Villages</a>
+            <span class="rl-meta">James Ehrlich (2015, 2026+) &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.regenvillages.com/" target="_blank" rel="noopener">VillageOS</a>
+            <span class="rl-meta">ReGen Villages &middot; an operating system for ecovillages &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://futurethinkers.org/village/" target="_blank" rel="noopener">Future Thinkers Smart Village</a>
+            <span class="rl-meta">Future Thinkers with ReGen Villages &middot; <a class="rl-essay" href="../#node-ehrlich">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://neos.life/" target="_blank" rel="noopener">Neos Village</a>
+            <span class="rl-meta">Vincent Daranyi and Karen Aiyana Birch &middot; Alentejo, Portugal (2023&ndash;2028) &middot; <a class="rl-essay" href="../#node-neos">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://onecommunityglobal.org/" target="_blank" rel="noopener">OneCommunityGlobal</a>
+            <span class="rl-meta">Jae Sabol (2010) &middot; <a class="rl-essay" href="../#node-sabol">in the essay</a></span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.filmsforaction.org/watch/project-cybersyn/" target="_blank" rel="noopener">Project Cybersyn</a>
+            <span class="rl-meta">Stafford Beer &middot; Chile (1971&ndash;1973) &middot; <a class="rl-essay" href="../#node-lifeworld">in the essay</a></span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      var up = document.querySelector('.scroll-top-btn');
+      up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+  <a class="site-title" href="../">Infrastructural<br>Gaianism</a>
+  <script src="../assets/site.js?v=518c2648" data-base="../"></script>
+  <script src="../assets/tools.js?v=ld1"></script>
+</body>
+</html>
