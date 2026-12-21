@@ -221,11 +221,18 @@
       width: 10px;
     }
 
+    /* with no band, the back arrow and the menu in the page's own ink */
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000;
+      --muted: #8c8c8c;
+      --link-blue: #16a34a;
+    }
+
     .page-main { max-width: none; padding: 0 !important; margin: 0 !important; }
     .site-footer { display: none !important; }
   </style>
 </head>
-<body class="genealogy-page landscape-page">
+<body class="genealogy-page landscape-page no-band">
   <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
     <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
       <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
