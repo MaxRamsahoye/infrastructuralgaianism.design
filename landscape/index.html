@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hide-scrollbar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,8 +64,7 @@
        is and its source, the whole card opening the source; the first
        across the row, the rest in pairs */
     .ls-top {
-      background: var(--band-bg);
-      padding: 168px 24px 88px;
+      padding: 168px 24px 0;
     }
     .ls-top-inner,
     .ls-main {
@@ -75,7 +74,7 @@
     .ls-top .page-title { margin: 0 0 16px; }
     .ls-top .page-intro { margin: 0; }
     .ls-main {
-      padding: 72px 24px 144px;
+      padding: 64px 24px 144px;
       box-sizing: content-box;
     }
     .ls-grid {
@@ -157,13 +156,71 @@
       .ls-desc { font-size: 19px; }
     }
     @media (max-width: 600px) {
-      .ls-top { padding-top: 156px; padding-bottom: 64px; }
+      .ls-top { padding-top: 132px; }
       .ls-main { padding-top: 48px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ls-card, .ls-arrow { transition: none; }
       .ls-card:hover { transform: none; }
     }
+    /* the site's name pinned in the top-right corner as the page scrolls
+       (on narrower screens it scrolls away with the top) */
+    .site-title,
+    body.footer-in-view .site-title {
+      position: fixed; z-index: 10; top: 32px; right: 40px; left: auto; bottom: auto;
+      margin: 0; text-align: right; opacity: 1; pointer-events: auto;
+    }
+    @media (max-width: 960px) {
+      .site-title, body.footer-in-view .site-title { top: 26px; right: 24px; }
+    }
+    @media (max-width: 900px) {
+      .site-title, body.footer-in-view .site-title { position: absolute; }
+    }
+    @media (max-width: 600px) {
+      .site-title, body.footer-in-view .site-title { top: 22px; }
+    }
+
+    /* the progress bar down the right-hand edge, in the accent; wider to
+       the touch than it looks */
+    .pv-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 18px;
+      z-index: 30;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .pv-progress::before,
+    .pv-progress-fill {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 6px;
+      transition: width 0.15s ease;
+    }
+
+    .pv-progress::before {
+      background: color-mix(in srgb, var(--link-blue) 14%, transparent);
+    }
+
+    .pv-progress-fill {
+      background: var(--link-blue);
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+
+    .pv-progress:hover::before,
+    .pv-progress:hover .pv-progress-fill,
+    .pv-progress.pv-dragging::before,
+    .pv-progress.pv-dragging .pv-progress-fill {
+      width: 10px;
+    }
+
     .page-main { max-width: none; padding: 0 !important; margin: 0 !important; }
     .site-footer { display: none !important; }
   </style>
@@ -176,7 +233,7 @@
     </svg>
   </a>
   <main class="page-main">
-    <div class="ls-top on-band">
+    <div class="ls-top">
       <div class="ls-top-inner">
         <h1 class="page-title"><a class="heading-link title-top" href="#">Landscape</a></h1>
         <p class="page-intro">Parallel systems of thought, movements, organisations and projects</p>
@@ -209,7 +266,7 @@
           <span class="ls-desc">Policy and strategy for the transition to a commons-centred society.</span>
           <span class="ls-source">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
         </a>
-        <a class="ls-card" href="https://capitalinstitute.org/" target="_blank" rel="noopener">
+        <a class="ls-card" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener">
           <span class="ls-num">05</span>
           <span class="ls-name">Regenerative Economics</span>
           <span class="ls-desc">An economy and financial system patterned on the principles of living systems.</span>
@@ -230,6 +287,31 @@
       </div>
     </div>
   </main>
+  <!-- the progress through the document: a bar down the right-hand edge
+       of the window in the accent, in place of the browser's scrollbar (which
+       the page hides); it can be clicked or dragged to move through it -->
+  <div class="pv-progress" aria-hidden="true"><div class="pv-progress-fill"></div></div>
+  <script>
+    (function () {
+      var bar = document.querySelector('.pv-progress'), fill = bar.firstElementChild, dragging = false;
+      function update() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        fill.style.transform = 'scaleY(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
+      }
+      function seek(y) {
+        var r = bar.getBoundingClientRect(), max = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo(0, Math.min(1, Math.max(0, (y - r.top) / r.height)) * max);
+      }
+      bar.addEventListener('pointerdown', function (e) { dragging = true; bar.setPointerCapture(e.pointerId); bar.classList.add('pv-dragging'); seek(e.clientY); });
+      bar.addEventListener('pointermove', function (e) { if (dragging) seek(e.clientY); });
+      ['pointerup', 'pointercancel'].forEach(function (t) { bar.addEventListener(t, function () { dragging = false; bar.classList.remove('pv-dragging'); }); });
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      new ResizeObserver(update).observe(document.body);
+      update();
+    })();
+  </script>
+
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
     <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
       <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
@@ -239,7 +321,7 @@
     (function () {
       var up = document.querySelector('.scroll-top-btn');
       up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      function show() { up.classList.toggle('visible', window.scrollY > 240); }
       window.addEventListener('scroll', show, { passive: true });
       show();
     })();
