@@ -59,109 +59,159 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="../assets/site.css?v=294e3e07" rel="stylesheet">
   <style>
-    /* the landscape: a band at the top with the title and subtitle, then
-       the paradigms as a grid of cards, each its name, a line on what it
-       is and its source, the whole card opening the source; the first
-       across the row, the rest in pairs */
+    /* the landscape, three ways in turn: a map of where each stands (from
+       local to global, and from the living world to economy and
+       technology); the names alone, large, the one pointed at showing what
+       it is beside them; and an index, one to a row, with what each is and
+       its source. Everything opens its source */
     .ls-top {
       padding: 168px 24px 0;
     }
     .ls-top-inner,
     .ls-main {
-      max-width: 920px;
+      max-width: 1080px;
       margin: 0 auto;
     }
     .ls-top .page-title { margin: 0 0 16px; }
     .ls-top .page-intro { margin: 0; }
     .ls-main {
-      padding: 64px 24px 144px;
+      padding: 56px 24px 160px;
       box-sizing: content-box;
     }
-    .ls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .ls-card {
+    :root { --ls-rule: #dedede; }
+    html[data-theme="dark"] { --ls-rule: #2c2c2c; }
+    .ls-view + .ls-view { margin-top: 136px; }
+    .ls-arrow { width: 10px; height: 10px; margin-left: 6px; vertical-align: 0; color: var(--link-blue); }
+
+    /* C: the map */
+    .mp-field {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 32px 32px 28px;
-      min-height: 220px;
-      box-sizing: border-box;
-      background: var(--note-highlight);
-      border-top: 2px solid var(--link-blue);
-      color: var(--canvas-ink);
-      text-decoration: none;
-      transition: background 0.25s ease, transform 0.25s ease;
+      height: 640px;
+      background:
+        linear-gradient(var(--ls-rule), var(--ls-rule)) center / 1px 100% no-repeat,
+        linear-gradient(var(--ls-rule), var(--ls-rule)) center / 100% 1px no-repeat,
+        radial-gradient(circle at 50% 50%, var(--note-highlight) 0, transparent 70%);
     }
-    /* the card's words in the page's ink, not the colour of links */
-    html a.ls-card[href],
-    html.colour a.ls-card[href] {
-      color: var(--canvas-ink);
-      text-decoration: none;
-    }
-    .ls-card:hover,
-    .ls-card:focus-visible {
-      background: color-mix(in srgb, var(--note-highlight) 82%, var(--link-blue));
-      transform: translateY(-2px);
-    }
-    .ls-card:first-child {
-      grid-column: 1 / -1;
-      min-height: 0;
-    }
-    .ls-num {
+    .mp-axis {
+      position: absolute;
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mp-l { left: 0; top: 50%; transform: translateY(-140%); }
+    .mp-r { right: 0; top: 50%; transform: translateY(-140%); }
+    .mp-t { top: 0; left: 50%; transform: translateX(12px); }
+    .mp-b { bottom: 0; left: 50%; transform: translateX(12px); }
+    html a.mp-dot[href],
+    html.colour a.mp-dot[href] { color: var(--canvas-ink); text-decoration: none; }
+    .mp-dot {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translate(-7px, -50%);
+    }
+    .mp-dot.mp-flip { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
+    .mp-pin {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--link-blue);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--link-blue) 18%, transparent);
+      transition: transform 0.2s ease;
+    }
+    .mp-dot:hover .mp-pin,
+    .mp-dot:focus-visible .mp-pin { transform: scale(1.3); }
+    .mp-label { font-family: var(--serif); font-style: italic; font-size: 24px; white-space: nowrap; }
+    .mp-num {
+      margin-right: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-style: normal;
+      font-size: 12px;
       letter-spacing: 0.08em;
       color: var(--link-blue);
     }
-    .ls-name {
+    .mp-flip .mp-num { margin: 0 0 0 8px; }
+    .mp-flip .mp-label { display: flex; flex-direction: row-reverse; align-items: baseline; }
+
+    /* D: the names */
+    .ls-type { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+    .ty-list { display: flex; flex-direction: column; }
+    html a.ty-name[href],
+    html.colour a.ty-name[href] {
+      color: color-mix(in srgb, var(--canvas-ink) 28%, transparent);
+      text-decoration: none;
+    }
+    .ty-name {
       font-family: var(--serif);
-      font-size: 30px;
       font-style: italic;
-      line-height: 1.15;
+      font-size: 50px;
+      line-height: 1.18;
       font-synthesis: none;
-      -webkit-text-stroke: 0.5px currentColor;
+      transition: color 0.2s ease;
     }
-    .ls-card:first-child .ls-name { font-size: 38px; }
-    .ls-desc {
-      font-family: var(--serif);
-      font-size: 20px;
-      line-height: 1.4;
-    }
-    .ls-source {
-      margin-top: auto;
-      padding-top: 8px;
+    html.colour a.ty-name.on[href],
+    html a.ty-name.on[href] { color: var(--canvas-ink); }
+    .ty-num {
+      margin-right: 12px;
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 13.5px;
-      line-height: 1.45;
-      opacity: 0.8;
-    }
-    .ls-arrow {
-      width: 10px;
-      height: 10px;
-      margin-left: 7px;
-      vertical-align: 0;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      vertical-align: super;
       color: var(--link-blue);
-      transition: transform 0.25s ease;
     }
-    .ls-card:hover .ls-arrow { transform: translate(2px, -2px); }
-    html[data-theme="dark"] .ls-card { border-top-color: #16a34a; }
-    @media (max-width: 700px) {
-      .ls-grid { grid-template-columns: 1fr; gap: 16px; }
-      .ls-card { min-height: 0; padding: 26px 24px 22px; }
-      .ls-name, .ls-card:first-child .ls-name { font-size: 27px; }
-      .ls-desc { font-size: 19px; }
+    .ty-panels { position: sticky; top: 120px; }
+    .ty-panel { display: none; padding-top: 20px; border-top: 2px solid var(--link-blue); }
+    .ty-panel.on { display: block; }
+    .ty-desc { margin: 0 0 18px; font-family: var(--serif); font-size: 26px; line-height: 1.35; }
+    .ty-src { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; line-height: 1.45; opacity: 0.8; }
+
+    /* B: the index */
+    .ls-index { border-bottom: 1px solid var(--ls-rule); }
+    html a.ix-row[href],
+    html.colour a.ix-row[href] { color: var(--canvas-ink); text-decoration: none; }
+    .ix-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 1.25fr 220px;
+      gap: 24px;
+      align-items: baseline;
+      padding: 26px 0;
+      border-top: 1px solid var(--ls-rule);
+      transition: background 0.2s ease;
+    }
+    .ix-row:hover,
+    .ix-row:focus-visible { background: var(--note-highlight); }
+    .ix-num { padding-left: 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; letter-spacing: 0.08em; color: var(--link-blue); }
+    .ix-name { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1.1; font-synthesis: none; -webkit-text-stroke: 0.5px currentColor; }
+    .ix-desc { font-family: var(--serif); font-size: 19px; line-height: 1.4; }
+    .ix-src { padding-right: 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; line-height: 1.45; opacity: 0.8; }
+
+    @media (max-width: 900px) {
+      .mp-field { height: 560px; }
+      .mp-label { font-size: 19px; }
+      .ls-type { grid-template-columns: 1fr; }
+      .ty-panels { position: static; }
+      .ix-row { grid-template-columns: 44px 1fr; row-gap: 8px; }
+      .ix-desc, .ix-src { grid-column: 2; }
     }
     @media (max-width: 600px) {
       .ls-top { padding-top: 132px; }
-      .ls-main { padding-top: 48px; }
+      .ls-main { padding-top: 40px; }
+      .ls-view + .ls-view { margin-top: 96px; }
+      .mp-field { height: 520px; }
+      .mp-label { font-size: 15px; }
+      .mp-pin { width: 11px; height: 11px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--link-blue) 18%, transparent); }
+      .mp-axis { font-size: 10px; }
+      .ty-name { font-size: 32px; }
+      .ty-desc { font-size: 21px; }
+      .ix-name { font-size: 25px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ls-card, .ls-arrow { transition: none; }
-      .ls-card:hover { transform: none; }
+      .mp-pin, .ty-name, .ix-row { transition: none; }
     }
     /* the site's name pinned in the top-right corner as the page scrolls
        (on narrower screens it scrolls away with the top) */
@@ -248,51 +298,61 @@
     </div>
 
     <div class="ls-main">
-      <div class="ls-grid">
-        <a class="ls-card" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener">
-          <span class="ls-num">01</span>
-          <span class="ls-name">Regenerative Accelerationism</span>
-          <span class="ls-desc">Accelerating regenerative coordination faster than extractive coordination.</span>
-          <span class="ls-source">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em><svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-        <a class="ls-card" href="https://retribalize.substack.com/" target="_blank" rel="noopener">
-          <span class="ls-num">02</span>
-          <span class="ls-name">Retribalise</span>
-          <span class="ls-desc">Building sovereign communities, new towns and new culture.</span>
-          <span class="ls-source">ReTribalize Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-        <a class="ls-card" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener">
-          <span class="ls-num">03</span>
-          <span class="ls-name">Cosmolocalism</span>
-          <span class="ls-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</span>
-          <span class="ls-source">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-        <a class="ls-card" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener">
-          <span class="ls-num">04</span>
-          <span class="ls-name">Commons Transition</span>
-          <span class="ls-desc">Policy and strategy for the transition to a commons-centred society.</span>
-          <span class="ls-source">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-        <a class="ls-card" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener">
-          <span class="ls-num">05</span>
-          <span class="ls-name">Regenerative Economics</span>
-          <span class="ls-desc">An economy and financial system patterned on the principles of living systems.</span>
-          <span class="ls-source">Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-        <a class="ls-card" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener">
-          <span class="ls-num">06</span>
-          <span class="ls-name">Bioregionalism</span>
-          <span class="ls-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</span>
-          <span class="ls-source">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-        <a class="ls-card" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener">
-          <span class="ls-num">07</span>
-          <span class="ls-name">Deep Ecology</span>
-          <span class="ls-desc">The intrinsic worth of all living beings, beyond their use to humans.</span>
-          <span class="ls-source">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span>
-        </a>
-      </div>
+      <section class="ls-view ls-map" aria-label="Map">
+        <div class="mp-field">
+          <span class="mp-axis mp-l">Local</span><span class="mp-axis mp-r">Global</span>
+          <span class="mp-axis mp-t">Economy &amp; technology</span><span class="mp-axis mp-b">The living world</span>
+          <a class="mp-dot mp-flip" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="left:84%;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
+          <a class="mp-dot" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="left:14%;top:46%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
+          <a class="mp-dot" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="left:46%;top:24%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Cosmolocalism</span></a>
+          <a class="mp-dot mp-flip" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="left:64%;top:36%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Commons Transition</span></a>
+          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="left:80%;top:52%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="left:22%;top:80%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Bioregionalism</span></a>
+          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="left:62%;top:86%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Deep Ecology</span></a>
+        </div>
+      </section>
+
+      <section class="ls-view ls-type" aria-label="Names">
+        <div class="ty-list">
+          <a class="ty-name on" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" data-i="0"><span class="ty-num">01</span>Regenerative Accelerationism</a>
+          <a class="ty-name" href="https://retribalize.substack.com/" target="_blank" rel="noopener" data-i="1"><span class="ty-num">02</span>Retribalise</a>
+          <a class="ty-name" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" data-i="2"><span class="ty-num">03</span>Cosmolocalism</a>
+          <a class="ty-name" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" data-i="3"><span class="ty-num">04</span>Commons Transition</a>
+          <a class="ty-name" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" data-i="4"><span class="ty-num">05</span>Regenerative Economics</a>
+          <a class="ty-name" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" data-i="5"><span class="ty-num">06</span>Bioregionalism</a>
+          <a class="ty-name" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" data-i="6"><span class="ty-num">07</span>Deep Ecology</a>
+        </div>
+        <div class="ty-panels">
+          <div class="ty-panel on" data-i="0"><p class="ty-desc">Accelerating regenerative coordination faster than extractive coordination.</p><p class="ty-src">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em></p></div>
+          <div class="ty-panel" data-i="1"><p class="ty-desc">Building sovereign communities, new towns and new culture.</p><p class="ty-src">ReTribalize Project</p></div>
+          <div class="ty-panel" data-i="2"><p class="ty-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</p><p class="ty-src">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation</p></div>
+          <div class="ty-panel" data-i="3"><p class="ty-desc">Policy and strategy for the transition to a commons-centred society.</p><p class="ty-src">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)</p></div>
+          <div class="ty-panel" data-i="4"><p class="ty-desc">An economy and financial system patterned on the principles of living systems.</p><p class="ty-src">Wikipedia</p></div>
+          <div class="ty-panel" data-i="5"><p class="ty-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</p><p class="ty-src">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)</p></div>
+          <div class="ty-panel" data-i="6"><p class="ty-desc">The intrinsic worth of all living beings, beyond their use to humans.</p><p class="ty-src">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)</p></div>
+        </div>
+      </section>
+
+      <section class="ls-view ls-index" aria-label="Index">
+          <a class="ix-row" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener"><span class="ix-num">01</span><span class="ix-name">Regenerative Accelerationism</span><span class="ix-desc">Accelerating regenerative coordination faster than extractive coordination.</span><span class="ix-src">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em><svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://retribalize.substack.com/" target="_blank" rel="noopener"><span class="ix-num">02</span><span class="ix-name">Retribalise</span><span class="ix-desc">Building sovereign communities, new towns and new culture.</span><span class="ix-src">ReTribalize Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener"><span class="ix-num">03</span><span class="ix-name">Cosmolocalism</span><span class="ix-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</span><span class="ix-src">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener"><span class="ix-num">04</span><span class="ix-name">Commons Transition</span><span class="ix-desc">Policy and strategy for the transition to a commons-centred society.</span><span class="ix-src">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener"><span class="ix-num">05</span><span class="ix-name">Regenerative Economics</span><span class="ix-desc">An economy and financial system patterned on the principles of living systems.</span><span class="ix-src">Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener"><span class="ix-num">06</span><span class="ix-name">Bioregionalism</span><span class="ix-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</span><span class="ix-src">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener"><span class="ix-num">07</span><span class="ix-name">Deep Ecology</span><span class="ix-desc">The intrinsic worth of all living beings, beyond their use to humans.</span><span class="ix-src">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+      </section>
     </div>
+    <script>
+      // the names: the one pointed at (or moved to by keyboard) shows its line
+      document.querySelectorAll('.ty-name').forEach(function (a) {
+        function show() {
+          document.querySelectorAll('.ty-name, .ty-panel').forEach(function (e) { e.classList.toggle('on', e.dataset.i === a.dataset.i); });
+        }
+        a.addEventListener('mouseenter', show);
+        a.addEventListener('focus', show);
+      });
+    </script>
   </main>
   <!-- the progress through the document: a bar down the right-hand edge
        of the window in the accent, in place of the browser's scrollbar (which
