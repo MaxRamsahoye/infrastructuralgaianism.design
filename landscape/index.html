@@ -113,6 +113,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      max-width: calc(var(--room) - 16px);
       transform: translate(-7px, -50%);
     }
     .mp-dot.mp-flip { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
@@ -127,7 +128,7 @@
     }
     .mp-dot:hover .mp-pin,
     .mp-dot:focus-visible .mp-pin { transform: scale(1.3); }
-    .mp-label { font-family: var(--serif); font-style: italic; font-size: 24px; white-space: nowrap; }
+    .mp-label { min-width: 0; font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.15; }
     .mp-num {
       margin-right: 8px;
       font-family: 'IBM Plex Sans', sans-serif;
@@ -305,13 +306,13 @@
         <div class="mp-field">
           <span class="mp-axis mp-l">Local</span><span class="mp-axis mp-r">Global</span>
           <span class="mp-axis mp-t">Economy &amp; Technology (The Built World)</span><span class="mp-axis mp-b">Ecology (The Living World)</span>
-          <a class="mp-dot mp-flip" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="left:84%;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
-          <a class="mp-dot" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="left:14%;top:41%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
-          <a class="mp-dot" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="left:46%;top:24%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Cosmolocalism</span></a>
-          <a class="mp-dot mp-flip" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="left:64%;top:36%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Commons Transition</span></a>
-          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="left:80%;top:52%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="left:22%;top:80%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Bioregionalism</span></a>
-          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="left:62%;top:86%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Deep Ecology</span></a>
+          <a class="mp-dot" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="left:56%;top:12%;--room:44%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
+          <a class="mp-dot mp-flip" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="left:34%;top:38%;--room:34%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
+          <a class="mp-dot mp-flip" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="left:44%;top:24%;--room:44%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Cosmolocalism</span></a>
+          <a class="mp-dot" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="left:58%;top:35%;--room:42%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Commons Transition</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="left:60%;top:64%;--room:40%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
+          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="left:38%;top:78%;--room:38%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Bioregionalism</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="left:56%;top:88%;--room:44%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Deep Ecology</span></a>
         </div>
       </section>
 
