@@ -162,6 +162,20 @@
     /* D: the names */
     .ls-type { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
     .ty-list { display: flex; flex-direction: column; }
+    .ls-group {
+      margin: 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--link-blue);
+    }
+    .ty-group { margin: 0 0 8px; }
+    .ty-group:not(:first-child) { margin-top: 36px; }
+    .ix-group { padding: 0 0 14px 8px; }
+    .ix-group:not(:first-child) { padding-top: 56px; }
+    .ix-row + .ix-group { border-top: 1px solid var(--ls-rule); }
     html a.ty-name[href],
     html.colour a.ty-name[href] {
       color: color-mix(in srgb, var(--canvas-ink) 28%, transparent);
@@ -170,8 +184,9 @@
     .ty-name {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 38px;
-      line-height: 1.22;
+      font-size: 28px;
+      line-height: 1.2;
+      padding: 7px 0;
       font-synthesis: none;
       transition: color 0.2s ease;
     }
@@ -229,7 +244,7 @@
       .mp-label { font-size: 14px; }
       .mp-pin { width: 11px; height: 11px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--link-blue) 18%, transparent); }
       .mp-axis { font-size: 11px; }
-      .ty-name { font-size: 26px; }
+      .ty-name { font-size: 22px; padding: 6px 0; }
       .ty-desc { font-size: 21px; }
       .ix-name { font-size: 25px; }
     }
@@ -325,76 +340,84 @@
         <div class="mp-field">
           <span class="mp-axis mp-l">Local</span><span class="mp-axis mp-r">Global</span>
           <span class="mp-axis mp-t">Economy &amp; Technology (The Built World)</span><span class="mp-axis mp-b">Ecology (The Living World)</span>
-          <a class="mp-dot" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="--side:1;--d:14;top:22%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
-          <a class="mp-dot mp-flip" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:24;top:40%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
-          <a class="mp-dot mp-flip" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="--side:-1;--d:1;top:30%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Cosmolocalism</span></a>
-          <a class="mp-dot" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="--side:1;--d:2;top:32%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Commons Transition</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="--side:1;--d:18;top:42%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
-          <a class="mp-dot mp-flip mp-in" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="--side:-1;--d:42;top:78%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Bioregionalism</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="--side:1;--d:10;top:86%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Deep Ecology</span></a>
+          <a class="mp-dot mp-in" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener" style="--side:1;--d:36;top:76%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Gaianism</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="--side:1;--d:10;top:86%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Deep Ecology</span></a>
+          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="--side:-1;--d:2;top:78%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Bioregionalism</span></a>
+          <a class="mp-dot mp-flip" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="--side:-1;--d:1;top:30%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Cosmolocalism</span></a>
+          <a class="mp-dot mp-in" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener" style="--side:1;--d:40;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Resource-Based Economy</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="--side:1;--d:18;top:42%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Regenerative Economics</span></a>
+          <a class="mp-dot" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="--side:1;--d:14;top:22%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Regenerative Accelerationism</span></a>
           <a class="mp-dot mp-flip" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener" style="--side:-1;--d:10;top:10%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">08</span>Civium</span></a>
-          <a class="mp-dot mp-in" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener" style="--side:1;--d:40;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">09</span>Resource-Based Economy</span></a>
-          <a class="mp-dot mp-in" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener" style="--side:1;--d:36;top:76%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">10</span>Gaianism</span></a>
+          <a class="mp-dot" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="--side:1;--d:2;top:32%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">09</span>Commons Transition</span></a>
+          <a class="mp-dot mp-flip" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:24;top:40%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">10</span>Retribalise</span></a>
           <a class="mp-dot" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener" style="--side:1;--d:6;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">11</span>Solarpunk</span></a>
-          <a class="mp-dot mp-flip" href="https://terrenity.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:20;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">12</span>Terrenity</span></a>
+          <a class="mp-dot mp-in" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener" style="--side:1;--d:28;top:67%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">12</span>One Community Global</span></a>
           <a class="mp-dot mp-flip" href="https://www.regenvillages.com/" target="_blank" rel="noopener" style="--side:-1;--d:4;top:20%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">13</span>ReGen Villages</span></a>
-          <a class="mp-dot mp-in" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener" style="--side:1;--d:28;top:67%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">14</span>One Community Global</span></a>
+          <a class="mp-dot mp-flip" href="https://terrenity.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:20;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">14</span>Terrenity</span></a>
           <a class="mp-dot mp-flip mp-in" href="https://neos.life/" target="_blank" rel="noopener" style="--side:-1;--d:34;top:68%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">15</span>Neos Village</span></a>
         </div>
       </section>
 
       <section class="ls-view ls-type" aria-label="Names">
         <div class="ty-list">
-          <a class="ty-name on" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" data-i="0"><span class="ty-num">01</span>Regenerative Accelerationism</a>
-          <a class="ty-name" href="https://retribalize.substack.com/" target="_blank" rel="noopener" data-i="1"><span class="ty-num">02</span>Retribalise</a>
-          <a class="ty-name" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" data-i="2"><span class="ty-num">03</span>Cosmolocalism</a>
-          <a class="ty-name" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" data-i="3"><span class="ty-num">04</span>Commons Transition</a>
-          <a class="ty-name" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" data-i="4"><span class="ty-num">05</span>Regenerative Economics</a>
-          <a class="ty-name" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" data-i="5"><span class="ty-num">06</span>Bioregionalism</a>
-          <a class="ty-name" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" data-i="6"><span class="ty-num">07</span>Deep Ecology</a>
+          <p class="ls-group ty-group">Systems of thought</p>
+          <a class="ty-name on" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener" data-i="0"><span class="ty-num">01</span>Gaianism</a>
+          <a class="ty-name" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" data-i="1"><span class="ty-num">02</span>Deep Ecology</a>
+          <a class="ty-name" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" data-i="2"><span class="ty-num">03</span>Bioregionalism</a>
+          <a class="ty-name" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" data-i="3"><span class="ty-num">04</span>Cosmolocalism</a>
+          <a class="ty-name" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener" data-i="4"><span class="ty-num">05</span>Resource-Based Economy</a>
+          <a class="ty-name" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" data-i="5"><span class="ty-num">06</span>Regenerative Economics</a>
+          <a class="ty-name" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" data-i="6"><span class="ty-num">07</span>Regenerative Accelerationism</a>
           <a class="ty-name" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener" data-i="7"><span class="ty-num">08</span>Civium</a>
-          <a class="ty-name" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener" data-i="8"><span class="ty-num">09</span>Resource-Based Economy</a>
-          <a class="ty-name" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener" data-i="9"><span class="ty-num">10</span>Gaianism</a>
+          <p class="ls-group ty-group">Movements</p>
+          <a class="ty-name" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" data-i="8"><span class="ty-num">09</span>Commons Transition</a>
+          <a class="ty-name" href="https://retribalize.substack.com/" target="_blank" rel="noopener" data-i="9"><span class="ty-num">10</span>Retribalise</a>
           <a class="ty-name" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener" data-i="10"><span class="ty-num">11</span>Solarpunk</a>
-          <a class="ty-name" href="https://terrenity.substack.com/" target="_blank" rel="noopener" data-i="11"><span class="ty-num">12</span>Terrenity</a>
+          <p class="ls-group ty-group">Organisations</p>
+          <a class="ty-name" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener" data-i="11"><span class="ty-num">12</span>One Community Global</a>
           <a class="ty-name" href="https://www.regenvillages.com/" target="_blank" rel="noopener" data-i="12"><span class="ty-num">13</span>ReGen Villages</a>
-          <a class="ty-name" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener" data-i="13"><span class="ty-num">14</span>One Community Global</a>
+          <a class="ty-name" href="https://terrenity.substack.com/" target="_blank" rel="noopener" data-i="13"><span class="ty-num">14</span>Terrenity</a>
+          <p class="ls-group ty-group">Projects</p>
           <a class="ty-name" href="https://neos.life/" target="_blank" rel="noopener" data-i="14"><span class="ty-num">15</span>Neos Village</a>
         </div>
         <div class="ty-panels">
-          <div class="ty-panel on" data-i="0"><p class="ty-desc">Accelerating regenerative coordination faster than extractive coordination.</p><p class="ty-src">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em></p></div>
-          <div class="ty-panel" data-i="1"><p class="ty-desc">Building sovereign communities, new towns and new culture.</p><p class="ty-src">ReTribalize Project</p></div>
-          <div class="ty-panel" data-i="2"><p class="ty-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</p><p class="ty-src">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation</p></div>
-          <div class="ty-panel" data-i="3"><p class="ty-desc">Policy and strategy for the transition to a commons-centred society.</p><p class="ty-src">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)</p></div>
-          <div class="ty-panel" data-i="4"><p class="ty-desc">An economy and financial system patterned on the principles of living systems.</p><p class="ty-src">Wikipedia</p></div>
-          <div class="ty-panel" data-i="5"><p class="ty-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</p><p class="ty-src">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)</p></div>
-          <div class="ty-panel" data-i="6"><p class="ty-desc">The intrinsic worth of all living beings, beyond their use to humans.</p><p class="ty-src">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)</p></div>
+          <div class="ty-panel on" data-i="0"><p class="ty-desc">The Earth as one living, self-regulating whole, of which humanity is a part.</p><p class="ty-src">Gaia philosophy &middot; Wikipedia</p></div>
+          <div class="ty-panel" data-i="1"><p class="ty-desc">The intrinsic worth of all living beings, beyond their use to humans.</p><p class="ty-src">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)</p></div>
+          <div class="ty-panel" data-i="2"><p class="ty-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</p><p class="ty-src">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)</p></div>
+          <div class="ty-panel" data-i="3"><p class="ty-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</p><p class="ty-src">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation</p></div>
+          <div class="ty-panel" data-i="4"><p class="ty-desc">The Earth&rsquo;s resources held as the common heritage of all, managed by science and technology, without money.</p><p class="ty-src">Jacque Fresco &middot; The Venus Project</p></div>
+          <div class="ty-panel" data-i="5"><p class="ty-desc">An economy and financial system patterned on the principles of living systems.</p><p class="ty-src">Wikipedia</p></div>
+          <div class="ty-panel" data-i="6"><p class="ty-desc">Accelerating regenerative coordination faster than extractive coordination.</p><p class="ty-src">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em></p></div>
           <div class="ty-panel" data-i="7"><p class="ty-desc">The city remade as a living network of people, the place where a civilisation learns to grow wisely.</p><p class="ty-src">Jordan Hall &middot; &lsquo;From City to Civium&rsquo;</p></div>
-          <div class="ty-panel" data-i="8"><p class="ty-desc">The Earth&rsquo;s resources held as the common heritage of all, managed by science and technology, without money.</p><p class="ty-src">Jacque Fresco &middot; The Venus Project</p></div>
-          <div class="ty-panel" data-i="9"><p class="ty-desc">The Earth as one living, self-regulating whole, of which humanity is a part.</p><p class="ty-src">Gaia philosophy &middot; Wikipedia</p></div>
+          <div class="ty-panel" data-i="8"><p class="ty-desc">Policy and strategy for the transition to a commons-centred society.</p><p class="ty-src">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)</p></div>
+          <div class="ty-panel" data-i="9"><p class="ty-desc">Building sovereign communities, new towns and new culture.</p><p class="ty-src">ReTribalize Project</p></div>
           <div class="ty-panel" data-i="10"><p class="ty-desc">A literary, artistic and design movement imagining ecological, high-technology and communal futures.</p><p class="ty-src">Wikipedia</p></div>
-          <div class="ty-panel" data-i="11"><p class="ty-desc">Practical guidance for building regenerative communities, ecovillages and startup societies.</p><p class="ty-src">Nicole Reese &middot; Substack</p></div>
+          <div class="ty-panel" data-i="11"><p class="ty-desc">Open-source blueprints for self-sufficient villages and cities, made to be copied and adapted anywhere.</p><p class="ty-src">One Community (2010)</p></div>
           <div class="ty-panel" data-i="12"><p class="ty-desc">Regenerative, self-reliant neighbourhoods for food, water, energy and waste, designed and run by software.</p><p class="ty-src">James Ehrlich &middot; Stanford spin-off (2016)</p></div>
-          <div class="ty-panel" data-i="13"><p class="ty-desc">Open-source blueprints for self-sufficient villages and cities, made to be copied and adapted anywhere.</p><p class="ty-src">One Community (2010)</p></div>
+          <div class="ty-panel" data-i="13"><p class="ty-desc">Practical guidance for building regenerative communities, ecovillages and startup societies.</p><p class="ty-src">Nicole Reese &middot; Substack</p></div>
           <div class="ty-panel" data-i="14"><p class="ty-desc">A 410-hectare conscious village in Portugal&rsquo;s Alentejo, planned for about a thousand people living with the land.</p><p class="ty-src">Karen Aiyana Birch and Vincent Daranyi &middot; neos&middot;life</p></div>
         </div>
       </section>
 
       <section class="ls-view ls-index" aria-label="Index">
-          <a class="ix-row" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener"><span class="ix-num">01</span><span class="ix-name">Regenerative Accelerationism</span><span class="ix-desc">Accelerating regenerative coordination faster than extractive coordination.</span><span class="ix-src">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em><svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://retribalize.substack.com/" target="_blank" rel="noopener"><span class="ix-num">02</span><span class="ix-name">Retribalise</span><span class="ix-desc">Building sovereign communities, new towns and new culture.</span><span class="ix-src">ReTribalize Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener"><span class="ix-num">03</span><span class="ix-name">Cosmolocalism</span><span class="ix-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</span><span class="ix-src">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener"><span class="ix-num">04</span><span class="ix-name">Commons Transition</span><span class="ix-desc">Policy and strategy for the transition to a commons-centred society.</span><span class="ix-src">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener"><span class="ix-num">05</span><span class="ix-name">Regenerative Economics</span><span class="ix-desc">An economy and financial system patterned on the principles of living systems.</span><span class="ix-src">Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener"><span class="ix-num">06</span><span class="ix-name">Bioregionalism</span><span class="ix-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</span><span class="ix-src">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener"><span class="ix-num">07</span><span class="ix-name">Deep Ecology</span><span class="ix-desc">The intrinsic worth of all living beings, beyond their use to humans.</span><span class="ix-src">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <p class="ls-group ix-group">Systems of thought</p>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener"><span class="ix-num">01</span><span class="ix-name">Gaianism</span><span class="ix-desc">The Earth as one living, self-regulating whole, of which humanity is a part.</span><span class="ix-src">Gaia philosophy &middot; Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener"><span class="ix-num">02</span><span class="ix-name">Deep Ecology</span><span class="ix-desc">The intrinsic worth of all living beings, beyond their use to humans.</span><span class="ix-src">Arne Naess &middot; &lsquo;The Shallow and the Deep, Long-Range Ecology Movement&rsquo; (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener"><span class="ix-num">03</span><span class="ix-name">Bioregionalism</span><span class="ix-desc">Living within the natural bounds of a bioregion: its watersheds, soils and species.</span><span class="ix-src">Peter Berg and Raymond Dasmann &middot; Planet Drum Foundation (1973)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener"><span class="ix-num">04</span><span class="ix-name">Cosmolocalism</span><span class="ix-desc">&lsquo;Design global, manufacture local&rsquo;: knowledge and design shared across the world, the making done close to home.</span><span class="ix-src">Michel Bauwens, Vasilis Kostakis &middot; P2P Foundation<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener"><span class="ix-num">05</span><span class="ix-name">Resource-Based Economy</span><span class="ix-desc">The Earth&rsquo;s resources held as the common heritage of all, managed by science and technology, without money.</span><span class="ix-src">Jacque Fresco &middot; The Venus Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener"><span class="ix-num">06</span><span class="ix-name">Regenerative Economics</span><span class="ix-desc">An economy and financial system patterned on the principles of living systems.</span><span class="ix-src">Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener"><span class="ix-num">07</span><span class="ix-name">Regenerative Accelerationism</span><span class="ix-desc">Accelerating regenerative coordination faster than extractive coordination.</span><span class="ix-src">Gregory Landua and John Ash &middot; <em>Humans On The Loop</em><svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
           <a class="ix-row" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener"><span class="ix-num">08</span><span class="ix-name">Civium</span><span class="ix-desc">The city remade as a living network of people, the place where a civilisation learns to grow wisely.</span><span class="ix-src">Jordan Hall &middot; &lsquo;From City to Civium&rsquo;<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener"><span class="ix-num">09</span><span class="ix-name">Resource-Based Economy</span><span class="ix-desc">The Earth&rsquo;s resources held as the common heritage of all, managed by science and technology, without money.</span><span class="ix-src">Jacque Fresco &middot; The Venus Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener"><span class="ix-num">10</span><span class="ix-name">Gaianism</span><span class="ix-desc">The Earth as one living, self-regulating whole, of which humanity is a part.</span><span class="ix-src">Gaia philosophy &middot; Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <p class="ls-group ix-group">Movements</p>
+          <a class="ix-row" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener"><span class="ix-num">09</span><span class="ix-name">Commons Transition</span><span class="ix-desc">Policy and strategy for the transition to a commons-centred society.</span><span class="ix-src">Michel Bauwens, Vasilis Kostakis et al &middot; Transnational Institute (2017)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://retribalize.substack.com/" target="_blank" rel="noopener"><span class="ix-num">10</span><span class="ix-name">Retribalise</span><span class="ix-desc">Building sovereign communities, new towns and new culture.</span><span class="ix-src">ReTribalize Project<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
           <a class="ix-row" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener"><span class="ix-num">11</span><span class="ix-name">Solarpunk</span><span class="ix-desc">A literary, artistic and design movement imagining ecological, high-technology and communal futures.</span><span class="ix-src">Wikipedia<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://terrenity.substack.com/" target="_blank" rel="noopener"><span class="ix-num">12</span><span class="ix-name">Terrenity</span><span class="ix-desc">Practical guidance for building regenerative communities, ecovillages and startup societies.</span><span class="ix-src">Nicole Reese &middot; Substack<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <p class="ls-group ix-group">Organisations</p>
+          <a class="ix-row" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener"><span class="ix-num">12</span><span class="ix-name">One Community Global</span><span class="ix-desc">Open-source blueprints for self-sufficient villages and cities, made to be copied and adapted anywhere.</span><span class="ix-src">One Community (2010)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
           <a class="ix-row" href="https://www.regenvillages.com/" target="_blank" rel="noopener"><span class="ix-num">13</span><span class="ix-name">ReGen Villages</span><span class="ix-desc">Regenerative, self-reliant neighbourhoods for food, water, energy and waste, designed and run by software.</span><span class="ix-src">James Ehrlich &middot; Stanford spin-off (2016)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
-          <a class="ix-row" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener"><span class="ix-num">14</span><span class="ix-name">One Community Global</span><span class="ix-desc">Open-source blueprints for self-sufficient villages and cities, made to be copied and adapted anywhere.</span><span class="ix-src">One Community (2010)<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <a class="ix-row" href="https://terrenity.substack.com/" target="_blank" rel="noopener"><span class="ix-num">14</span><span class="ix-name">Terrenity</span><span class="ix-desc">Practical guidance for building regenerative communities, ecovillages and startup societies.</span><span class="ix-src">Nicole Reese &middot; Substack<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
+          <p class="ls-group ix-group">Projects</p>
           <a class="ix-row" href="https://neos.life/" target="_blank" rel="noopener"><span class="ix-num">15</span><span class="ix-name">Neos Village</span><span class="ix-desc">A 410-hectare conscious village in Portugal&rsquo;s Alentejo, planned for about a thousand people living with the land.</span><span class="ix-src">Karen Aiyana Birch and Vincent Daranyi &middot; neos&middot;life<svg class="ls-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg></span></a>
       </section>
     </div>
