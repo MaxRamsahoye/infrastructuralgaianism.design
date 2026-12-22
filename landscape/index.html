@@ -116,6 +116,7 @@
       align-items: center;
       gap: 10px;
       left: calc(50% + var(--side) * (var(--mp-gap) + var(--d) * var(--mp-spread)));
+      width: max-content;
       max-width: calc(50% - var(--mp-gap) - var(--d) * var(--mp-spread) - 16px);
       transform: translate(-7px, -50%);
     }
@@ -142,6 +143,21 @@
     }
     .mp-flip .mp-num { margin: 0 0 0 8px; }
     .mp-flip .mp-label { display: flex; flex-direction: row-reverse; align-items: baseline; text-align: right; }
+    /* the dots far out toward Local or Global turn their labels inward,
+       toward the centre (still clear of the axis); on phones there is no
+       room for that, and the spread is narrowed instead */
+    @media (min-width: 601px) {
+      .mp-dot.mp-in {
+        flex-direction: row-reverse;
+        transform: translate(calc(-100% + 7px), -50%);
+        max-width: calc(var(--mp-gap) + var(--d) * var(--mp-spread) - 60px);
+      }
+      .mp-in .mp-label { display: flex; flex-direction: row-reverse; align-items: baseline; text-align: right; }
+      .mp-in .mp-num { margin: 0 0 0 8px; }
+      .mp-flip.mp-in { flex-direction: row; transform: translate(-7px, -50%); }
+      .mp-flip.mp-in .mp-label { display: block; text-align: left; }
+      .mp-flip.mp-in .mp-num { margin: 0 8px 0 0; }
+    }
 
     /* D: the names */
     .ls-type { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
@@ -209,7 +225,7 @@
       .ls-main { padding-top: 72px; }
       .ls-map + .ls-view { margin-top: 128px; }
       .ls-view + .ls-view { margin-top: 96px; }
-      .mp-field { height: 820px; --mp-gap: 28px; --mp-spread: 0.6%; }
+      .mp-field { height: 820px; --mp-gap: 28px; --mp-spread: 0.22%; }
       .mp-label { font-size: 14px; }
       .mp-pin { width: 11px; height: 11px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--link-blue) 18%, transparent); }
       .mp-axis { font-size: 11px; }
@@ -309,21 +325,21 @@
         <div class="mp-field">
           <span class="mp-axis mp-l">Local</span><span class="mp-axis mp-r">Global</span>
           <span class="mp-axis mp-t">Economy &amp; Technology (The Built World)</span><span class="mp-axis mp-b">Ecology (The Living World)</span>
-          <a class="mp-dot" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="--side:1;--d:6;top:22%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
-          <a class="mp-dot mp-flip" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:6;top:40%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
+          <a class="mp-dot" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="--side:1;--d:14;top:22%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
+          <a class="mp-dot mp-flip" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:24;top:40%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
           <a class="mp-dot mp-flip" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="--side:-1;--d:1;top:30%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Cosmolocalism</span></a>
           <a class="mp-dot" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="--side:1;--d:2;top:32%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Commons Transition</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="--side:1;--d:10;top:42%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
-          <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="--side:-1;--d:18;top:78%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Bioregionalism</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="--side:1;--d:1;top:86%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Deep Ecology</span></a>
-          <a class="mp-dot mp-flip" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener" style="--side:-1;--d:8;top:10%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">08</span>Civium</span></a>
-          <a class="mp-dot" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener" style="--side:1;--d:14;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">09</span>Resource-Based Economy</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener" style="--side:1;--d:12;top:76%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">10</span>Gaianism</span></a>
-          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener" style="--side:1;--d:4;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">11</span>Solarpunk</span></a>
-          <a class="mp-dot mp-flip" href="https://terrenity.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:10;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">12</span>Terrenity</span></a>
-          <a class="mp-dot mp-flip" href="https://www.regenvillages.com/" target="_blank" rel="noopener" style="--side:-1;--d:2;top:20%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">13</span>ReGen Villages</span></a>
-          <a class="mp-dot" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener" style="--side:1;--d:8;top:67%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">14</span>One Community Global</span></a>
-          <a class="mp-dot mp-flip" href="https://neos.life/" target="_blank" rel="noopener" style="--side:-1;--d:14;top:68%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">15</span>Neos Village</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="--side:1;--d:18;top:42%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
+          <a class="mp-dot mp-flip mp-in" href="https://en.wikipedia.org/wiki/Bioregionalism" target="_blank" rel="noopener" style="--side:-1;--d:42;top:78%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">06</span>Bioregionalism</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Deep_ecology" target="_blank" rel="noopener" style="--side:1;--d:10;top:86%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">07</span>Deep Ecology</span></a>
+          <a class="mp-dot mp-flip" href="https://medium.com/deep-code/from-city-to-civium-5838e0cdfe31" target="_blank" rel="noopener" style="--side:-1;--d:10;top:10%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">08</span>Civium</span></a>
+          <a class="mp-dot mp-in" href="https://www.thevenusproject.com/resource-based-economy/" target="_blank" rel="noopener" style="--side:1;--d:40;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">09</span>Resource-Based Economy</span></a>
+          <a class="mp-dot mp-in" href="https://en.wikipedia.org/wiki/Gaia_philosophy" target="_blank" rel="noopener" style="--side:1;--d:36;top:76%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">10</span>Gaianism</span></a>
+          <a class="mp-dot" href="https://en.wikipedia.org/wiki/Solarpunk" target="_blank" rel="noopener" style="--side:1;--d:6;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">11</span>Solarpunk</span></a>
+          <a class="mp-dot mp-flip" href="https://terrenity.substack.com/" target="_blank" rel="noopener" style="--side:-1;--d:20;top:58%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">12</span>Terrenity</span></a>
+          <a class="mp-dot mp-flip" href="https://www.regenvillages.com/" target="_blank" rel="noopener" style="--side:-1;--d:4;top:20%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">13</span>ReGen Villages</span></a>
+          <a class="mp-dot mp-in" href="https://www.onecommunityglobal.org/" target="_blank" rel="noopener" style="--side:1;--d:28;top:67%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">14</span>One Community Global</span></a>
+          <a class="mp-dot mp-flip mp-in" href="https://neos.life/" target="_blank" rel="noopener" style="--side:-1;--d:34;top:68%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">15</span>Neos Village</span></a>
         </div>
       </section>
 
