@@ -81,7 +81,7 @@
     :root { --ls-rule: #dedede; --mp-axis: color-mix(in srgb, var(--canvas-ink) 42%, transparent); }
     html[data-theme="dark"] { --ls-rule: #2c2c2c; --mp-axis: color-mix(in srgb, var(--canvas-ink) 48%, transparent); }
     .ls-view + .ls-view { margin-top: 136px; }
-    .ls-map + .ls-view { margin-top: 208px; }
+    .ls-map + .ls-view { margin-top: 150px; }
     .ls-arrow { width: 10px; height: 10px; margin-left: 6px; vertical-align: 0; color: var(--link-blue); }
 
     /* C: the map */
@@ -160,7 +160,40 @@
     }
 
     /* D: the names */
-    .ls-type { display: block; }
+    /* the names in a band of pale green across the page, as the Human
+       Reasons band in the article (a vivid green, with white text, in the
+       dark theme) */
+    .ls-type {
+      display: block;
+      position: relative;
+      z-index: 0;
+      padding: 104px 0 96px;
+      --band-bg: #dcedde;
+      --canvas-ink: #1a1a17;
+      --link-blue: #15803d;
+      --ls-rule: rgba(21, 128, 61, 0.22);
+      color: var(--canvas-ink);
+    }
+    .ls-type::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: var(--band-bg);
+      z-index: -1;
+    }
+    html[data-theme="dark"] .ls-type {
+      --band-bg: #15803d;
+      --canvas-ink: #ffffff;
+      --link-blue: #ffffff;
+      --ls-rule: rgba(255, 255, 255, 0.28);
+    }
+    html[data-theme="dark"] .ls-type a.ty-name[href]:not(.on) { color: rgba(255, 255, 255, 0.5); }
+    .ls-type ::selection { background: #16a34a; color: #ffffff; }
+    .ls-type + .ls-view { margin-top: 120px; }
     .ty-list { display: flex; flex-direction: column; gap: 22px; }
     .ty-row {
       display: grid;
@@ -244,7 +277,9 @@
     @media (max-width: 600px) {
       .ls-top { padding-top: 132px; }
       .ls-main { padding-top: 72px; }
-      .ls-map + .ls-view { margin-top: 128px; }
+      .ls-map + .ls-view { margin-top: 96px; }
+      .ls-type { padding: 72px 0 64px; }
+      .ls-type + .ls-view { margin-top: 80px; }
       .ls-view + .ls-view { margin-top: 96px; }
       .mp-field { height: 820px; --mp-gap: 28px; --mp-spread: 0.22%; }
       .mp-label { font-size: 14px; }
