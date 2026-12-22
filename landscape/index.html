@@ -75,35 +75,37 @@
     .ls-top .page-title { margin: 0 0 16px; }
     .ls-top .page-intro { margin: 0; }
     .ls-main {
-      padding: 56px 24px 160px;
+      padding: 112px 24px 160px;
       box-sizing: content-box;
     }
-    :root { --ls-rule: #dedede; }
-    html[data-theme="dark"] { --ls-rule: #2c2c2c; }
+    :root { --ls-rule: #dedede; --mp-axis: color-mix(in srgb, var(--canvas-ink) 42%, transparent); }
+    html[data-theme="dark"] { --ls-rule: #2c2c2c; --mp-axis: color-mix(in srgb, var(--canvas-ink) 48%, transparent); }
     .ls-view + .ls-view { margin-top: 136px; }
+    .ls-map + .ls-view { margin-top: 208px; }
     .ls-arrow { width: 10px; height: 10px; margin-left: 6px; vertical-align: 0; color: var(--link-blue); }
 
     /* C: the map */
     .mp-field {
       position: relative;
-      height: 640px;
+      height: 780px;
       background:
-        linear-gradient(var(--ls-rule), var(--ls-rule)) center / 1px 100% no-repeat,
-        linear-gradient(var(--ls-rule), var(--ls-rule)) center / 100% 1px no-repeat,
+        linear-gradient(var(--mp-axis), var(--mp-axis)) center / 2px 100% no-repeat,
+        linear-gradient(var(--mp-axis), var(--mp-axis)) center / 100% 2px no-repeat,
         radial-gradient(ellipse closest-side at 50% 50%, var(--note-highlight) 0, transparent 100%);
     }
     .mp-axis {
       position: absolute;
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 12px;
+      font-size: 14px;
+      font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: color-mix(in srgb, var(--canvas-ink) 78%, transparent);
     }
-    .mp-l { left: 0; top: 50%; transform: translateY(-140%); }
-    .mp-r { right: 0; top: 50%; transform: translateY(-140%); }
-    .mp-t { top: 0; left: 50%; transform: translateX(12px); }
-    .mp-b { bottom: 0; left: 50%; transform: translateX(12px); }
+    .mp-l { left: 0; top: 50%; transform: translateY(calc(-100% - 10px)); }
+    .mp-r { right: 0; top: 50%; transform: translateY(calc(-100% - 10px)); }
+    .mp-t { top: 0; left: 50%; transform: translateX(14px); }
+    .mp-b { bottom: 0; left: 50%; transform: translateX(14px); }
     html a.mp-dot[href],
     html.colour a.mp-dot[href] { color: var(--canvas-ink); text-decoration: none; }
     .mp-dot {
@@ -191,7 +193,7 @@
     .ix-src { padding-right: 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; line-height: 1.45; opacity: 0.8; }
 
     @media (max-width: 900px) {
-      .mp-field { height: 560px; }
+      .mp-field { height: 680px; }
       .mp-label { font-size: 19px; }
       .ls-type { grid-template-columns: 1fr; }
       .ty-panels { position: static; }
@@ -200,12 +202,13 @@
     }
     @media (max-width: 600px) {
       .ls-top { padding-top: 132px; }
-      .ls-main { padding-top: 40px; }
+      .ls-main { padding-top: 72px; }
+      .ls-map + .ls-view { margin-top: 128px; }
       .ls-view + .ls-view { margin-top: 96px; }
-      .mp-field { height: 520px; }
+      .mp-field { height: 620px; }
       .mp-label { font-size: 15px; }
       .mp-pin { width: 11px; height: 11px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--link-blue) 18%, transparent); }
-      .mp-axis { font-size: 10px; }
+      .mp-axis { font-size: 11px; }
       .ty-name { font-size: 26px; }
       .ty-desc { font-size: 21px; }
       .ix-name { font-size: 25px; }
@@ -303,7 +306,7 @@
           <span class="mp-axis mp-l">Local</span><span class="mp-axis mp-r">Global</span>
           <span class="mp-axis mp-t">Economy &amp; Technology (The Built World)</span><span class="mp-axis mp-b">Ecology (The Living World)</span>
           <a class="mp-dot mp-flip" href="https://michaelgarfield.substack.com/p/217" target="_blank" rel="noopener" style="left:84%;top:12%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">01</span>Regenerative Accelerationism</span></a>
-          <a class="mp-dot" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="left:14%;top:46%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
+          <a class="mp-dot" href="https://retribalize.substack.com/" target="_blank" rel="noopener" style="left:14%;top:41%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">02</span>Retribalise</span></a>
           <a class="mp-dot" href="https://wiki.p2pfoundation.net/index.php/Cosmo-Localism" target="_blank" rel="noopener" style="left:46%;top:24%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">03</span>Cosmolocalism</span></a>
           <a class="mp-dot mp-flip" href="https://www.tni.org/en/publication/commons-transition-and-p2p" target="_blank" rel="noopener" style="left:64%;top:36%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">04</span>Commons Transition</span></a>
           <a class="mp-dot mp-flip" href="https://en.wikipedia.org/wiki/Regenerative_economics" target="_blank" rel="noopener" style="left:80%;top:52%"><span class="mp-pin"></span><span class="mp-label"><span class="mp-num">05</span>Regenerative Economics</span></a>
