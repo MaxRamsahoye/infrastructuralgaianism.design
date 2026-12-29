@@ -39,7 +39,7 @@
       if (localStorage.getItem('igd.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): midnight purple by default, or sepia, midnight blue or black
       var band = localStorage.getItem('igd.bandColour') || 'purple';
-      if (band === 'purple' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      if (band !== 'black' && band !== 'white') band = 'purple'; document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
   <title>Landscape — Infrastructural Gaianism</title>
@@ -360,6 +360,14 @@
 
     .page-main { max-width: none; padding: 0 !important; margin: 0 !important; }
     .site-footer { display: none !important; }
+  </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
+    }
   </style>
 </head>
 <body class="genealogy-page landscape-page no-band">
