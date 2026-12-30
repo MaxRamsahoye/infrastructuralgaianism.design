@@ -114,7 +114,7 @@
     if (!reloadKey || document.body.classList.contains('page-leaving')) return;
     e.preventDefault();
     document.body.classList.add('page-leaving', 'reloading');
-    setTimeout(function () { location.reload(); }, 350);
+    (window.__afterSound || setTimeout)(function () { location.reload(); }, 350);
   });
 
   /* ---------- find bar ---------- */
